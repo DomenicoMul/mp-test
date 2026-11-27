@@ -1,0 +1,23 @@
+---
+title: "Blog"
+description: "Articoli, Pillo(w)le e approfondimenti di Michele Petrocelli su innovazione, AI, persone e futuro."
+keywords: [blog, innovazione, AI, strategic foresight, Pillo(w)le]
+nav: blog
+custom_css: style-post.css
+permalink: /blog/
+---
+{% include head.html %}
+<body>
+  {% include header.html %}
+  <main class="blog-archive">
+    <header class="temi-section"><div class="temi-container"><div class="section-header"><span class="section-subtitle">BLOG</span><h1 class="section-title">Articoli e approfondimenti</h1><div class="tratto"></div><p>Idee, analisi e contenuti sull’innovazione.</p></div></div></header>
+    <div class="about-timeline-container">
+      <section class="about-text-side" aria-labelledby="elenco-articoli"><h2 id="elenco-articoli">Tutti gli articoli</h2>{% for post in site.posts %}<article class="post-id"><time class="temi-news-left" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time><div class="temi-news-right"><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>{% if post.categories.size > 0 %}<p>{% for category in post.categories %}<a href="#categoria-{{ category | slugify }}" rel="tag">{{ category }}</a>{% endfor %}</p>{% endif %}</div></article>{% endfor %}</section>
+      <aside class="about-text-side" aria-label="Indice del blog"><section><h2>Categorie</h2><ul>{% for category in site.categories %}<li id="categoria-{{ category[0] | slugify }}"><a href="#categoria-{{ category[0] | slugify }}">{{ category[0] }}</a> ({{ category[1].size }})</li>{% endfor %}</ul></section><section><h2>Tag</h2><ul>{% for tag in site.tags %}<li id="tag-{{ tag[0] | slugify }}"><a href="#tag-{{ tag[0] | slugify }}">{{ tag[0] }}</a> ({{ tag[1].size }})</li>{% endfor %}</ul></section></aside>
+    </div>
+  </main>
+  {% include contact.html %}
+  {% include footer.html %}
+  {% include home-scripts.html %}
+</body>
+</html>

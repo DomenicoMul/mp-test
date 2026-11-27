@@ -1,0 +1,73 @@
+{% include head.html %}
+
+<body>
+    {% include header.html %}
+    {% assign cover = page.cover %}
+    {% assign categories = page.categories | default: page.category | default: empty %}
+    {% assign modified = page.last_modified_at | default: page.date %}
+    {% include post-schema.html %}
+    <main>
+    <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+        <meta itemprop="mainEntityOfPage" content="{{ page.url | absolute_url }}">
+        <meta itemprop="dateModified" content="{{ modified | date_to_xmlschema }}">
+  <section class="about-timeline-container">
+        <div class="about-text-side"> 
+
+        {% assign video_url = page.video %}
+        {% if video_url contains 'youtube.com' or video_url contains 'youtu.be' %}
+            {% assign video_id = video_url | split: 'v=' | last | split: '&' | first | split: '/' | last | split: '?' | first %}
+            <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 40px; overflow: hidden; border-radius: 20px;">
+                <iframe src="https://www.youtube.com/embed/{{ video_id }}" title="{{ page.title | escape }}"  style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        {% elsif page.video contains '.mp4' %}
+            <video controls preload="metadata" aria-label="Contenuto video associato all'articolo" style="width: 100%; border-radius: 20px; margin-bottom: 40px;">
+                <source src="{{ page.video }}" type="video/mp4">Il tuo browser non supporta il video HTML5.
+            </video>
+        {% elsif page.cover != "" %}
+            <img style="border-radius: 20px; margin-bottom: 40px; width: 100%;" src=" {{ '/assets/images/' | append: page.cover | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" itemprop="image" >
+        {% else %}
+                <img style="border-radius: 20px; margin-bottom: 40px; width: 100%;" src=" {{ '/assets/images/default_img_post.jpeg' | append: page.cover | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" itemprop="image">
+        {% endif %}
+            
+             <span class="section-subtitle" id="data-articolo" style="letter-spacing: 1px!important;">
+                <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished"><i class="fa-solid fa-calendar-days"></i> {{ page.date | date: '%d/%m/%Y' }}</time>
+                <text  itemprop="author" itemscope itemtype="https://schema.org/Person"> <text itemprop="name">&nbsp; | &nbsp; <i class="fa-solid fa-user"></i> {{ page.author }}</text></text> 
+               
+            </span>
+             
+  
+            <!-- Titolo -->
+                <h1 itemprop="headline" style="line-height: 2.8rem!important; margin-top: 25px; margin-bottom: 30px;">{{ page.title }}</h1>
+                {% if page.sub-title %}<p class="testo-profilo-sub" itemprop="description">{{ page.sub-title }}</p>{% endif %}
+                
+               <p class="section-subtitle-tags" >
+                    <i class="fa-solid fa-tags"></i> {{ page.tags | join: ", " | replace: 'Pubblico', 'PA POST-DIGITALE'}}
+                </p>
+                
+
+
+            <!-- CORPO DELL'ARTICOLO CONVERTITO DA MARKDOWN -->
+            <div itemprop="articleBody" style="margin-top: 30px;">
+                {{ content }}
+            </div>
+
+            
+             <div class="coral-container" style="margin-top: 80px;">
+            <div class="archive-btn-container">
+                <a href="#" onclick="window.history.back(1);" title="Torna Indietro" class="archive-btn"><i class="fa-solid fa-arrow-left"></i> Torna Indietro </a>
+        
+            </div>
+        </div>
+        </div>
+    </section>
+ 
+ 
+    </article>
+    </main>
+
+    {% include contact.html %}
+    {% include footer.html %}

@@ -1,0 +1,117 @@
+---
+layout: page
+title: "Eventi"
+description: "Appuntamenti, convegni e interventi di Michele Petrocelli su innovazione, AI e pubblica amministrazione."
+keywords: [eventi, innovazione, intelligenza artificiale, pubblica amministrazione]
+og_image: /assets/images/posts/project-5.jpg
+og_image_alt: "Eventi di Michele Petrocelli"
+nav: eventi
+custom_css: style-eventi.css
+filtro_elenco_per_tema: Eventi
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle">E V E N T I </span>
+                <h2 class="section-title">Prossimi appuntamenti</h2>
+                <div class="tratto"></div>
+               <br>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Sezione: Prossime tappe (Timeline) -->
+    <section class="timeline-section" >
+        <div class="timeline-container">
+            <div class="timeline-header-flex">
+                <div class="timeline-nav-buttons">
+                    <button class="timeline-btn timeline-prev" id="timelinePrevBtn" aria-label="Precedente">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="timeline-btn timeline-next" id="timelineNextBtn" aria-label="Successivo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="timeline-track-wrapper" id="timelineWrapper">
+                <div class="timeline-track">
+                    {% assign featured_events = site.categories['Eventi'] | sort: 'date' | reverse | slice: 0, 9 | reverse %}
+                    {% for publication in featured_events limit: 9 %}         
+                       {% assign primo_tag_eventi =  publication.tags | first  %}     
+                        {% assign primo_tag_eventi_css = primo_tag_eventi | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}         
+                    <div class="timeline-item">
+                        <div class="timeline-node"><span>{{ publication.date | date: "%d" | upcase }}</span></div>
+                        <div class="timeline-content">
+                            <span class="t-date-{ post_recente.tags | first }}"><i class="fa-solid fa-calendar-days"></i> {{ publication.date | date: "%b %Y" | upcase }}</span>
+                            <h3><a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">{{ publication.title }}</a></h3>
+                            <div class="t-tag tag-{{ primo_tag_eventi_css }}"><a href="{{ '/tema-' | append: primo_tag_eventi_css | append: '/' | relative_url }}">{{ primo_tag_eventi }}</a></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sezione: Ultimi Contenuti -->
+    <section class="latest-posts-section" style="background-color: #f5eaea;">
+        <div class="latest-container">
+            <div class="section-header">
+                <span class="section-subtitle">CRONOLOGIA EVENTI</span>
+                <h2 class="section-title">Ultimi contenuti</h2>
+                <div class="tratto"></div>
+            </div>
+
+            <div class="posts-carousel-wrapper">
+                <button class="post-carousel-btn post-prev-btn" id="postPrevBtn" aria-label="Post precedente">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="posts-grid" id="postsContainer">
+                    {% assign featured_publications = site.categories['Eventi'] | sort: 'date' | reverse | slice: 0, 6 %}
+                    {% for publication in featured_publications %}
+                        {% assign primo_tag = publication.tags | first  %}
+                        {% assign primo_tag_css = primo_tag | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
+                        {% assign nome_categoria = 'Eventi' %}
+                        <div class="post-card">
+                            <div class="post-image">
+                                {% if publication.cover != "" %}
+                                    <img style="width: 100%;" src=" {{ '/assets/images/' | append: publication.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image" >
+                                {% else %}
+                                    <img style="width: 100%;" src=" {{ '/assets/images/default_img_post.jpeg' | append: post_recente.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image">
+                                {% endif %}
+
+                            </div>    
+                           
+
+                            <div class="post-body">
+                                <span class="post-category-tema-{{ primo_tag_css }}">
+                                    <a href="{{ '/tema-' | append: primo_tag_css | append: '/' | relative_url }}">{{ primo_tag }}</a>
+                                </span>
+                                <h3>{{ publication.title }}</h3>
+                                <p>{{ publication.excerpt | strip_html | truncate: 100 }}</p>
+
+                                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                   
+                                    <a href="{{ publication.url | relative_url }}" class="post-link" style="padding-left: 10px; padding-right: 10px; border: 1px solid #39001d; border-radius: 5px;">
+                                        Scopri di più <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <button class="post-carousel-btn post-next-btn" id="postNextBtn" aria-label="Post successivo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+
+        </div>
+    </section>
+
+  {% include elenco-per-tema.html %}
+

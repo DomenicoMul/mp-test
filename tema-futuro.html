@@ -1,0 +1,129 @@
+---
+layout: page
+title: "Futuro"
+description: "Esplorare i futuri per orientare le decisioni di oggi."
+keywords: [futuro, strategic foresight, governance anticipatoria, scenari]
+og_image: /assets/images/icon/Futuro.png
+og_image_alt: "Tema Futuro"
+nav: temi
+custom_css: style-temi-page.css
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" style="background-color: #5b9de9;" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle" style="color: #FFF;">
+                    <img src="{{ '/assets/images/icon/Futuro.png' | relative_url }}" alt="AI" class="temi-icon" style="margin-top: 20px; margin-bottom: 30px;" >
+                    <DIV>T E M I &nbsp; &rarr; &nbsp; F U T U R O  </DIV>
+                </span>
+                <h2 class="section-title-big">Esplorare i futuri per orientare le decisioni di oggi</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="coral-books-section" style="background: #FFF!important;">
+        <div class="coral-container">
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">il TEMA </span>
+                <p class="tema-testo">
+                    Ogni decisione incorpora un'idea di futuro, anche quando resta implicita. Un investimento, una riforma o un percorso formativo si fondano infatti su ipotesi riguardo a ciò che cambierà e a ciò che rimarrà stabile nel tempo. Spesso queste ipotesi non vengono rese esplicite e finiscono per riflettere un'unica visione del futuro, considerata come la più probabile o addirittura inevitabile. Riconoscerle e metterle in discussione è il primo passo per ampliare il campo delle possibilità e valutare le conseguenze di scenari differenti.
+                    <br><br>
+                    Lo strategic foresight è una pratica strutturata di esplorazione dei futuri possibili. Attraverso l'analisi delle tendenze, la ricerca di segnali deboli e la costruzione di scenari alternativi, aiuta a mettere in discussione assunzioni consolidate e a riconoscere rischi e opportunità emergenti. Il suo obiettivo non è prevedere con precisione ciò che accadrà, ma migliorare la qualità delle decisioni che prendiamo oggi. Mettere una strategia alla prova in contesti differenti consente infatti di individuarne le vulnerabilità, confrontare opzioni alternative e preparare adattamenti, aumentando la capacità di agire in condizioni di incertezza.
+                    <br><br>
+                    Questo approccio assume un valore particolare per il settore pubblico. Le istituzioni sono chiamate a prendere decisioni che producono effetti nel lungo periodo, incidendo sulla vita delle persone, oggi e nelle generazioni future. Per questo motivo, accanto alla capacità di gestire il presente, è essenziale sviluppare una visione strategica capace di considerare molteplici evoluzioni possibili del contesto.
+                    <br><br>
+                    La governance anticipatoria porta questo lavoro all'interno dei processi decisionali, collegando l'esplorazione dei futuri alla pianificazione, all'allocazione delle risorse e alla valutazione delle politiche pubbliche. Nei miei studi e contributi su questi temi ho proposto un ciclo integrato che unisce esplorazione, decisione e apprendimento continuo. Il suo valore si manifesta
+                    <br><br>
+                    quando una riflessione sui futuri possibili contribuisce a migliorare una scelta nel presente, oppure suggerisce quali segnali monitorare nel tempo per correggerla e adattarla all'evoluzione del contesto.
+                </p>
+
+            </div>
+
+
+        </div>
+    </section>
+
+
+<!-- Sezione relativa agli ultimi aggiornamenti -->
+    <section class="coral-books-section" style="background: #ece8e8!important;">
+        <div class="coral-container">
+<!--**** inizio pubblicazioni-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">pubblicazioni  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                    {% assign featured_publications = site.categories['Pubblicazioni']  | where_exp: "publication", "publication.tags contains 'Futuro'"  | sort: 'date'     | reverse %}
+                    {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pubblicazioni' | relative_url }}" class="tema-link" title="Archivio pubblicazioni">Archivio pubblicazioni <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pubblicazioni-->
+<!--**** inizio eventi-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">EVENTI  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">               
+                {% assign featured_publications = site.categories['Eventi']  | where_exp: "publication", "publication.tags contains 'Futuro'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/eventi' | relative_url }}" class="tema-link" title="Archivio eventi">Archivio eventi <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine eventi-->
+<!--**** inizio pillo(w)le-->
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">pillo(w)le  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                {% assign featured_publications = site.categories['Pillowle']  | where_exp: "publication", "publication.tags contains 'Futuro'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                 <!--fine-->
+                  <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pillowle-inside' | relative_url }}" class="tema-link" title="Archivio pillo(w)le">Archivio pillo(w)le <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pillo(w)le-->
+        </div>
+    </section>
+
+  {% include elenco-media.html %}

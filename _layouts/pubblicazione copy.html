@@ -1,0 +1,151 @@
+---
+layout: default
+---
+{% include header.html %}
+    {% assign cover = page['img-link'] %}
+    {% assign categories = page.categories | default: page.category | default: empty %}
+    {% assign modified = page.last_modified_at | default: page.date %}
+    {% include post-schema.html %}
+    <main>
+    <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+        <meta itemprop="mainEntityOfPage" content="{{ page.url | absolute_url }}">
+        <meta itemprop="dateModified" content="{{ modified | date_to_xmlschema }}">
+
+      {% if page.is_libro == true %}
+        <section class="coral-books-section" style="background-color: #fff;">
+            <div class="coral-container" style="margin-top: 80px;">
+                <div class="coral-half" style="background-color: #eae9e9; border-radius: 20px; position: relative; overflow: hidden;">
+                    {% if page.novita %}
+                        <div id="ribbon" style="position: absolute; top: 15px; right: -35px; width: 120px; height: 25px; background-color: red; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                            NOVIT&Agrave;
+                        </div>
+                    {% endif %}
+                    <div class="book-inner">
+                        <div class="book-image-det" style="background-color: #eae9e9!important;">
+                        {% if page.copertina != nil and page.copertina != "" %}
+                                <img src="{{ '/assets/images/' | append: page.copertina | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" style="background-color: #eae9e9!important">
+                            {% else %}
+                                <img src="/assets/images/pubblicazioni/copertina_generica.png" alt="Copertina" style="background-color: #eae9e9!important">
+                            {% endif %}
+                        </div>
+                        <div class="book-content">
+                        <span class="section-subtitle" >{{ page.editore  }}</span>
+                            <!--titolo-->
+                            <h1 style="font-family: 'Playfair Display', Georgia, serif!important;  font-size: 2.8rem; line-height: 3.8rem; ">{{ page.title  }}</h1>
+                            <span class="section-subtitle" ><i class="fa-solid fa-user"></i> michele petrocelli</span>
+                            <p style="margin-top: 30px;">
+                            {{ page.sub-title  }}
+                            </p>
+                            <P class="testo-profilo-sub" style="margin-top: 20px;  padding: 10px; border-radius: 10px; font-size: 2rem!important;  color: #3a3939;">
+                                {% if page.estratto %}
+                                    <a href="{{ page.estratto }}" rel="noopener noreferrer"  target="_blank" class="book-btn" title="Scarica l'estratto"><i class="fa-solid fa-file-pdf" style="font-size: 1.2rem;"></i> Scarica l'estratto</a>
+                                {% endif %}
+                                {% if page.carrello %}
+                                    <a href="{{ page.carrello }}" rel="noopener noreferrer" target="_blank" class="book-btn" style="background-color: blueviolet;" title="Acquista"><i class="fa-solid fa-basket-shopping" style="font-size: 1.2rem;"></i> acquista</a>
+                                {% endif %}
+                            </P>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="coral-container" style="margin-top: 20px;">
+                <P class="testo-profilo-sub" style="font-family: 'Playfair Display', Georgia, serif!important; font-style: italic; font-size: 1.8rem; padding: 50px; text-align: center;">
+                    {{ page.description }}
+                </P>
+            </div>
+            <div class="coral-container" style="margin-top: 20px; text-align: justify; font-size: 1.2rem;">
+                {{ page.content }}
+            </div>
+            <div class="book-details-container"  style="margin-top: 50px;">
+                <!-- Colonna 1 -->
+                <div class="detail-item">
+                    <span class="detail-label">Lunghezza stampa</span>
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-book-open"></i> <!-- Oppure un tag <img> se usi un'icona personalizzata -->
+                    </div>
+                    <span class="detail-value">318 pagine</span>
+                </div>
+
+                <!-- Colonna 2 -->
+                <div class="detail-item">
+                    <span class="detail-label">Lingua</span>
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <span class="detail-value">{{ page.lingua | default: "Italiano" }}</span>
+                </div>
+
+                <!-- Colonna 3 -->
+                <div class="detail-item">
+                    <span class="detail-label">Editore</span>
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <span class="detail-value">{{ page.editore | default: "N.D." }}</span>
+                </div>
+
+                <!-- Colonna 4 -->
+                <div class="detail-item">
+                    <span class="detail-label">Data di pubblicazione</span>
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <span class="detail-value">{{ page.pubblicazione | default: "N.D." }}</span>
+                </div>
+                <!-- Colonna 5 -->
+                <div class="detail-item">
+                    <span class="detail-label">ISBN-13</span>
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                    <span class="detail-value">{{ page.isbn | default: "N.D." }}</span>
+                </div>
+            </div>
+
+            <div class="coral-container" style="margin-top: 60px;">
+                    <div class="archive-btn-container">
+                        <a href="#" onclick="window.history.back(1);" title="Torna Indietro" class="archive-btn"><i class="fa-solid fa-arrow-left"></i> Torna Indietro</a>
+                    </div>
+                </div>
+        </section>
+     {% else %}
+        <section class="about-timeline-container">
+            <div class="about-text-side">
+                {% if page.cover contains '.mp4' %}
+                    <video controls preload="metadata" aria-label="Contenuto video associato all'articolo" style="max-width: 1200px; border-radius: 20px; margin-bottom: 40px;">
+                        <source src="{{ page['cover'] }}" type="video/mp4">Il tuo browser non supporta il video HTML5.
+                    </video>
+                {% elsif page.cover != "" %}
+                    <img style="border-radius: 20px; margin-bottom: 40px; width: 100%;" src=" {{ '/assets/images/' | append: page.cover | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" itemprop="image" >
+                {% else %}
+                     <img style="border-radius: 20px; margin-bottom: 40px; width: 100%;" src=" {{ '/assets/images/default_img_post.jpeg' | append: page.cover | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" itemprop="image">
+                {% endif %}
+
+                <span class="section-subtitle" id="data-articolo" style="letter-spacing: 1px!important;">
+                    <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished"><i class="fa-solid fa-calendar-days"></i> {{ page.date | date: '%d/%m/%Y' }}</time>
+                    <text itemprop="author" itemscope itemtype="https://schema.org/Person"> <text itemprop="name">&nbsp; | &nbsp; <i class="fa-solid fa-user"></i> {{ page.author }}</text></text>
+                </span>
+
+                <!-- Titolo -->
+                <h1 itemprop="headline" style="line-height: 2.8rem!important; margin-top: 25px; margin-bottom: 30px;font-family: 'Playfair Display', Georgia, serif!important;  line-height: 3.8rem;">{{ page.title }}</h1>
+                {% if page.sub-title %}<p class="testo-profilo-sub" itemprop="description">{{ page.sub-title }}</p>{% endif %}
+
+                <p class="section-subtitle-tags">
+                    <i class="fa-solid fa-tags"></i> {{ page.tags | join: ", " | replace: 'Pubblico', 'PA POST-DIGITALE' }}
+                </p>
+
+                <!-- CORPO DELL'ARTICOLO CONVERTITO DA MARKDOWN -->
+                <div itemprop="articleBody" style="margin-top: 30px;">{{ page.content }}</div>
+                <div class="coral-container" style="margin-top: 80px;">
+                    <div class="archive-btn-container">
+                        <a href="#" onclick="window.history.back(1);" title="Torna Indietro" class="archive-btn"><i class="fa-solid fa-arrow-left"></i> Torna Indietro</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+     {% endif %}
+
+</article>
+</main>
+{% include contact.html %} 
+{% include footer.html %}

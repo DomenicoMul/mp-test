@@ -1,0 +1,132 @@
+---
+layout: page
+title: "PA post-digitale"
+description: "Innovare le istituzioni per affrontare le sfide del presente e del futuro."
+keywords: [PA post-digitale, valore pubblico, innovazione pubblica, servizi empatici]
+og_image: /assets/images/icon/Valore-pubblico.png
+og_image_alt: "Tema PA post-digitale"
+nav: temi
+custom_css: style-temi-page.css
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" style="background-color: #dd5e4b;" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle" style="color: #FFF;">
+                    <img src="{{ '/assets/images/icon/Valore-pubblico.png' | relative_url }}" alt="Valore pubblico" class="temi-icon" style="margin-top: 20px; margin-bottom: 30px;" >
+                    <DIV>T E M I &nbsp; &rarr; &nbsp; P A &nbsp; P O S T - D I G I T A L E  </DIV>
+                </span>
+                <h2 class="section-title-big">Trasformare dati e conoscenza in valore pubblico</h2>
+            </div>
+        </div>
+    </section>
+
+
+      <section class="coral-books-section" style="background: #FFF!important;">
+        <div class="coral-container">
+            <div class="coral-half">
+                 <span class="section-subtitle" style="color: #39001d;">il tema  </span>
+                <p class="tema-testo">
+                    La qualità di una pubblica amministrazione si riconosce nelle decisioni che assume e nell'esperienza delle persone che vi si rivolgono. Innovare significa rafforzare la capacità di comprendere i bisogni collettivi, scegliere le priorità e rendere conto dei risultati. È questo il criterio con cui guardo alla trasformazione delle istituzioni.
+                    <BR><BR>
+                    Governare, infatti, significa guidare, assumersi la responsabilità di scegliere una direzione, definire una rotta e orientare il cambiamento verso obiettivi di interesse collettivo. È questa, oggi più che mai, la sfida della Pubblica Amministrazione: in un contesto caratterizzato da trasformazioni profonde e continue, mantenere la capacità di guidare, prendendo decisioni efficaci e generando valore per cittadini, imprese e territori.
+                    <BR><BR>
+                    Dati e tecnologie avanzate offrono oggi l'opportunità di comprendere meglio la realtà, analizzare fenomeni complessi e supportare i processi decisionali. Il loro valore, tuttavia, non dipende soltanto dalla disponibilità degli strumenti, ma dalla capacità delle istituzioni di integrarli con competenze, esperienza e visione. La tecnologia può amplificare la capacità di governo, ma non sostituire la responsabilità della decisione pubblica.
+                    <BR><BR>
+                    In questa prospettiva, la PA post-digitale è una pubblica amministrazione che integra tecnologie, dati e intelligenza artificiale nel proprio modo di conoscere e agire, per migliorare la qualità delle decisioni e personalizzare i servizi che eroga, generando valore.
+                    <BR><BR>                        
+                    La PA post-digitale diventa anche una PA empatica: capace di comprendere e anticipare i bisogni di cittadini e imprese, progettando servizi più utili, accessibili e inclusivi. L'obiettivo non è soltanto aumentare l'efficienza dei processi, ma migliorare concretamente l'esperienza delle persone e la qualità della vita delle comunità.
+                    <BR><BR>
+                    L'empatia istituzionale richiede apertura, collaborazione e apprendimento continuo. Una pubblica amministrazione capace di dialogare con università, imprese, startup, centri di ricerca e società civile è più preparata a interpretare il cambiamento e a sviluppare risposte efficaci alle sfide emergenti.
+                    <BR><BR>
+                    Una PA post-digitale è, in definitiva, un'amministrazione più consapevole, più vicina ai cittadini e più orientata al futuro. Un'istituzione capace di utilizzare innovazione, dati e conoscenza per comprendere il presente, anticipare il cambiamento e accompagnare lo sviluppo della società.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Sezione relativa agli ultimi aggiornamenti -->
+    <section class="coral-books-section" style="background: #ece8e8!important;">
+        <div class="coral-container">
+<!--**** inizio pubblicazioni-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">pubblicazioni  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                    {% assign featured_publications = site.categories['Pubblicazioni']  | where_exp: "publication", "publication.tags contains 'PA Post-Digitale'"  | sort: 'date'     | reverse %}
+                    {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pubblicazioni' | relative_url }}" class="tema-link" title="Archivio pubblicazioni">Archivio pubblicazioni <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pubblicazioni-->
+<!--**** inizio eventi-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">EVENTI  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">               
+                {% assign featured_publications = site.categories['Eventi']  | where_exp: "publication", "publication.tags contains 'PA Post-Digitale'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/eventi' | relative_url }}" class="tema-link" title="Archivio eventi">Archivio eventi <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine eventi-->
+<!--**** inizio pillo(w)le-->
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">pillo(w)le  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                {% assign featured_publications = site.categories['Pillowle']  | where_exp: "publication", "publication.tags contains 'PA Post-Digitale'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                 <!--fine-->
+                  <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pillowle-inside' | relative_url }}" class="tema-link" title="Archivio pillo(w)le">Archivio pillo(w)le <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pillo(w)le-->
+        </div>
+    </section>
+
+  {% include elenco-media.html %}
+

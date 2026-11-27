@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign pages_for_sitemap = site.pages | where_exp: "item", "item.sitemap != false" -%}
+  {%- for item in pages_for_sitemap -%}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    {%- if item.last_modified_at %}<lastmod>{{ item.last_modified_at | date_to_xmlschema }}</lastmod>{% endif -%}
+  </url>
+  {%- endfor -%}
+  {%- for post in site.posts -%}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endfor -%}
+</urlset>

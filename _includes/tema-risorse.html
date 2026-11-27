@@ -1,0 +1,29 @@
+<div class="coral-container">
+  <section class="coral-half">
+    <span class="section-subtitle" style="color:#39001d">PUBBLICAZIONI</span>
+    <hr>
+    {% assign publications = include.publications | split: '|' %}
+    {% for publication in publications %}
+      <div class="post-id"><div class="book-inner"><div class="temi-news-left">{{ forloop.rindex | plus: 2023 }}</div><div class="temi-news-right">{{ publication }}</div></div></div>
+    {% endfor %}
+    <div style="text-align:right"><a href="{{ '/pubblicazioni' | relative_url }}" class="tema-link">Archivio pubblicazioni <i class="fa-solid fa-arrow-right"></i></a></div>
+  </section>
+  <section class="coral-half">
+    <span class="section-subtitle" style="color:#39001d">EVENTI</span>
+    <hr>
+    {% assign events = include.events | split: '|' %}
+    {% for event in events %}
+      <div class="post-id"><div class="book-inner"><div class="temi-news-left">{{ forloop.rindex | plus: 2022 }}</div><div class="temi-news-right">{{ event }}</div></div></div>
+    {% endfor %}
+    <div style="text-align:right"><a href="{{ '/eventi' | relative_url }}" class="tema-link">Archivio eventi <i class="fa-solid fa-arrow-right"></i></a></div>
+  </section>
+  <section class="coral-half">
+    <span class="section-subtitle" style="color:#39001d">PILLO(W)LE</span>
+    <hr>
+    {% assign pills = include.pills | split: '|' %}
+    {% for pill in pills %}
+      <div class="post-id"><div class="book-inner"><div class="temi-news-left">{{ forloop.rindex | plus: 2023 }}</div><div class="temi-news-right">{{ pill }}</div></div></div>
+    {% endfor %}
+    <div style="text-align:right"><a href="{{ '/pillowle' | relative_url }}" class="tema-link">Archivio Pillo(w)le <i class="fa-solid fa-arrow-right"></i></a></div>
+  </section>
+</div>

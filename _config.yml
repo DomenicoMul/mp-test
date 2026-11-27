@@ -1,0 +1,85 @@
+# =============================================================
+#  Michele Petrocelli — Configurazione Jekyll
+# =============================================================
+
+# Identità del sito
+title:            "Michele Petrocelli"
+description:      "Sito dedicato alla promozione della figura di Michele Petrocelli, dirigente MEF, economista e docente universitario. Al suo interno si trovano tutti i materiali che riguardano il suo percorso professionale (libri, pubblicazioni, paper, articoli); una serie di approfondimenti relativi ai temi di suo interesse (Intelligenza Artificiale, Pubblica Amministrazione, Formazione, Startegic Foresight e Organizzazioni); e alcuni format editoriali, testuali e grafici, relativi al tema dell’innovazione."
+email:            "m.petrocelli@unimarconi.it"
+url:              "https://www.MichelePetrocelli.it"
+baseurl:          ""
+lang:             "it"
+locale:           "it_IT"
+timezone:         "Europe/Rome"
+author:           "Michele Petrocelli"
+twitter_username: "_config.yml-MichelePetrocelli"
+linkedin_url: "https://www.linkedin.com/in/michele-petrocelli-8493027/ "
+youtube_url:      "_config.yml-MichelePetrocelli"
+
+# Build
+markdown:  kramdown
+permalink: /blog/:slugified_categories/:slug/
+future: true
+
+# Pagination (jekyll-paginate-v2)
+pagination:
+  enabled:      true
+  per_page:     12
+  sort_field:   date
+  sort_reverse: true
+  trail:
+    before: 2
+    after:  2
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-paginate-v2
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/Banner-hp.jpg
+  - scope:
+      path: "_posts"
+      type: posts
+    values:
+      layout: post
+      author: "Michele Petrocelli"
+      og_type: article
+      custom_css: style-post.css
+  # Categorie fisse del sito
+  - scope:
+      path: "_posts/pubblicazioni"
+      type: posts
+    values:
+      layout: pubblicazione
+      categories: Pubblicazioni
+  - scope:
+      path: "_posts/eventi"
+      type: posts
+    values:
+      categories: Eventi
+  - scope:
+      path: "_posts/media"
+      type: posts
+    values:
+      categories: Media
+  - scope:
+      path: "_posts/pillowle"
+      type: posts
+    values:
+      categories: Pillowle
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - docker-compose.yml
+  - Dockerfile
+  - _content_backup
+  - _docs
+  - vendor

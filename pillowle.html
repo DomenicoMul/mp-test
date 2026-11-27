@@ -1,0 +1,208 @@
+---
+layout: page
+title: "Pillo(w)le"
+description: "Pillo(w)le: contenuti semplici e diretti su trasformazioni, sfide e opportunità dell’epoca post-digitale."
+keywords: [Pillo(w)le, innovazione, trasformazione digitale, AI, futuro]
+og_image: /assets/images/banner-pillowle.png
+og_image_alt: "Pillo(w)le"
+nav: pillowle
+custom_css: style-pillowle.css
+---
+<section id="home" class="hero-section" >
+        <div class="hero-container">
+            <!-- Lato Sinistro: Blocco Corallo con Testo -->
+            <div class="hero-profilo-card" style="background-color: #70309f!important;">
+                <!--<span class="section-subtitle" style="color: #fff;">PILLO(W)LE  </span>  -->
+                <h1  style="color: #fff;">Pillo(w)le</h1>
+                <P class="testo-profilo-sub"  style="color: #fff;">
+                        Contenuti semplici e diretti per riflettere su trasformazioni in atto, sfide e opportunità dell’epoca post-digitale.
+                        <bR><br>
+                    <div class="archive-btn-container">
+                        <a href="{{ '/pillowle-inside' | relative_url }}" title="Vai all'elenco delle pillo(w)le" class="archive-btn" style="background-color: #ede9cf; color: #39001d;" >scopri le pillo(w)le <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </P>
+
+
+            </div>
+
+            <!-- Lato Destro: Immagine Unica al 100% -->
+            <div class="hero-single-image">
+                <img src="{{ '/assets/images/banner-pillowle.png' | relative_url }}" alt="Hero Immagine">
+            </div>
+        </div>
+    </section>
+
+<section id="home" class="hero-section" style="padding-top: 0px!important;">
+    <div class="hero-container">
+
+        <!-- Sostituito l'immagine con il Contenitore Video + Pulsante -->
+        <div class="hero-single-video" style="background-color: black;">
+            <video autoplay muted loop playsinline class="bg-video" style="opacity: 0.5;">
+                <source src="{{ '/assets/images/video/pharmakon.mp4' | relative_url }}" type="video/mp4">
+                Il tuo browser non supporta i video HTML5.
+            </video>
+            <!-- Pulsante sopra il video -->
+            <button class="btn-apri-video" onclick="window.open('https://www.youtube.com/watch?v=lCsduXFzFVc');"><i class="fa-solid fa-volume-high"></i></button>
+        </div>
+
+        <div class="hero-profilo-card" style="background-color: #ede9cf;">
+            <!--<span class="section-subtitle" style="color: #39001d;">FUMETTO  </span>  -->
+            <h1>Pharmakon: le Cronache del Pianeta Innovazione</h1>
+            <P class="testo-profilo-sub">
+                Scopri la vera storia dei personaggi delle Pillo(w)le. Un’epica a fumetti che parla di come tutto ebbe inizio sul Pianeta Innovazione.
+                <bR><br>
+                <div class="archive-btn-container">
+                    <a href="{{ '/pharmakon' | relative_url }}" title="Vai al fumetto" target="_blank" class="archive-btn" style="background-color: #70309f; color: #fff; border-radius: 100px!important;">Leggi il fumetto <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ '/pharmakon?panel=open' | relative_url }}" title="Vai al fumetto" target="_blank" class="archive-btn" style="background-color: #70309f; color: #fff; border-radius: 100px!important;">Scopri i personaggi<i class="fa-solid fa-arrow-right"></i></a>
+
+
+                </div>
+
+            </P>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Sezione: Pillo(w)le Banner -->
+    <section class="tiffany-banner-section">
+        <div class="tiffany-title"">
+            Principi attivi delle Pillo(w)le
+        </div>
+        <div class="tiffany-sub-title">
+           Una selezione di estratti delle Pillo(w)le per riflettere e lasciarti ispirare sui temi caldi dell’innovazione.
+           <br>Torna ogni giorno per assumere la tua dose di innovazione quotidiana!
+        </div>
+       <BR>
+        <div class="pillole-container">
+            <div class="tiffany-panel" style="background-image: url('{{ '/assets/images/tiffany.png' | relative_url }}'); display: flex;  align-items: flex-start;">
+                <div class="pillole-left">
+                    <div class="lavagna" id="box-testo"></div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const toggleIcon = mobileMenuToggle.querySelector('i');
+
+        mobileMenuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                toggleIcon.classList.remove('fa-bars');
+                toggleIcon.classList.add('fa-xmark');
+            } else {
+                toggleIcon.classList.remove('fa-xmark');
+                toggleIcon.classList.add('fa-bars');
+            }
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                toggleIcon.classList.remove('fa-xmark');
+                toggleIcon.classList.add('fa-bars');
+            });
+        });
+
+        const cardsContainer = document.getElementById('cardsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function getScrollAmount() {
+            const card = cardsContainer.querySelector('.card');
+            return card ? card.offsetWidth + 20 : 300;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            cardsContainer.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            cardsContainer.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        });
+
+        const postsContainer = document.getElementById('postsContainer');
+        const postPrevBtn = document.getElementById('postPrevBtn');
+        const postNextBtn = document.getElementById('postNextBtn');
+
+        function getPostScrollAmount() {
+            const postCard = postsContainer.querySelector('.post-card');
+            return postCard ? postCard.offsetWidth + 30 : 330;
+        }
+
+        postNextBtn.addEventListener('click', () => {
+            postsContainer.scrollBy({ left: getPostScrollAmount(), behavior: 'smooth' });
+        });
+
+        postPrevBtn.addEventListener('click', () => {
+            postsContainer.scrollBy({ left: -getPostScrollAmount(), behavior: 'smooth' });
+        });
+
+        const timelineWrapper = document.getElementById('timelineWrapper');
+        const timelinePrevBtn = document.getElementById('timelinePrevBtn');
+        const timelineNextBtn = document.getElementById('timelineNextBtn');
+
+        function getTimelineScrollAmount() {
+            const item = timelineWrapper.querySelector('.timeline-item');
+            return item ? item.offsetWidth + 40 : 300;
+        }
+
+        timelineNextBtn.addEventListener('click', () => {
+            timelineWrapper.scrollBy({ left: getTimelineScrollAmount(), behavior: 'smooth' });
+        });
+
+        timelinePrevBtn.addEventListener('click', () => {
+            timelineWrapper.scrollBy({ left: -getTimelineScrollAmount(), behavior: 'smooth' });
+        });
+  </script>
+  <script>
+        const frasi = [
+            "La velocità con cui avviene il cambiamento richiede alle persone un apprendimento continuo e costante. Non sarà più sufficente aggiornare il proprio profilo professionale ma, bisognerà intraprendere percorsi di reskilling e upskilling  per rimanere competitivi.",
+            "Le macchine sono bravissime a fornire risposte, le persone devono essere brave a porre le domande giuste.",
+            "La creatività, l’etica, la morale, l’identità, la filosofia sono prerogativa delle persone e non potranno mai essere generate direttamente dall’Intelligenza Artificiale, senza l’elemento umano.",
+            "La Pubblica Amministrazione Empatica rappresenta un’ottima soluzione per venire incontro alle esigenze dei cittadini, allo stesso tempo, la digitalizzazione di questo settore cela alcuni rischi che non possono essere sottovalutati.",
+            "La vera sfida per la Pubblica Amministrazione, nell’era post-digitale, sta nel cominciare a controllare ciò che viene prodotto dall’ IA verificando che non ci siano bias nei dati, gli algoritmi risultino corretti e i risultati siano quelli attesi.",
+            "Le competenze resteranno umane, ma sarà fondamentale rimanere al passo con la velocità dell’innovazione, affinché queste non diventino obsolescenti.",
+            "La risposta alla disoccupazione tecnologica sarà l’adozione di una visione umanocentrica del lavoro.",
+            "Per affrontare le sfide globali che richiedono tempestività, proattività, efficienza e lungimiranza strategica, la PA del futuro avrà bisogno dello Strategic Foresight.",
+            "La strategia migliore che il sistema scolastico dovrebbe seguire è lo sviluppo della motivazione intrinseca: la propensione ad agire per curiosità o per passione.",
+            "La scuola dovrebbe sfruttare le potenzialità dell’IA per favorire l’apprendimento autonomo, lo sviluppo del pensiero critico e la personalizzazione dell’apprendimento.” “La sfida che il mondo scolastico ha davanti a sé è la ridefinizione di strategie didattiche e la riprogettazione dell’esperienza formativa in un mondo in continua evoluzione.",
+            "Per costruire un’organizzazione orientata e incentrata sulle persone, è fondamentale trovare uno spazio per scoprire e studiare, per leggere e comprendere il futuro, per sviluppare la propria visione e partecipare, così, a quella dell’intera organizzazione.",
+            "I luoghi del lavoro dovranno essere costruiti intorno ai task: a seconda del compito assegnato, le persone devono avere la possibilità di scegliere dove poter portare a termine la propria attività.” “Far parte di un’organizzazione vuol dire saper realizzare e condividere valore: affinché ciò avvenga, è fondamentale costruire luoghi fisici, virtuali e culturali in cui agire.",
+            "La sfida per le organizzazioni sarà scegliere strategicamente la tecnologia più adatta a garantire efficienza, performance e produttività, tenendo sempre a mente che il focus intorno al quale ogni business deve ruotare è la centralità delle persone e della cultura organizzativa.",
+            "L’impatto dell’IA sulla produttività dipenderà da come questa tecnologia verrà applicata a livello aziendale per modificare l’esperienza dei singoli lavoratori, tenendo conto delle loro competenze specifiche, dell’esperienza, delle mansioni svolte e dei contesti organizzativi in cui operano.",
+            "Le scelte politiche devono seguire un approccio anticipatorio e una visione strategica a lungo termine del futuro, che ponga le persone al centro, affinché imprese e cittadini possano beneficiare a pieno di tutti i vantaggi offerti dall’IA.",
+            "L’innovazione non è qualcosa di complicato, è uno strumento e noi dobbiamo imparare a comprenderla per saperla utilizzare al meglio. L'innovazione viene dal capitale umano: siamo noi a generare innovazione.",
+            "Il fulcro delle capacità trasformative dell’IA risiede nell’uso sistematico e massiccio dei dati, che rappresentano l’elemento fondativo dei processi di apprendimento automatico e profondo. L’utilizzo dei dati da parte dell’IA è fondamentale per trasformare la Pubblica Amministrazione in una PA Empatica, capace di creare servizi personalizzati per le persone.",
+            "L’intervento pubblico, la ricerca, le imprese e l’innovazione possono creare valore per il cittadino, a patto che ci sia condivisione tra i diversi attori.",
+            "I dati rappresentano un vero asset pubblico: attraverso il Webfare, possono essere capitalizzati in modo etico e redistribuiti per generare valore sociale, equità e resilienza. Un’organizzazione guidata dall’intuizione non si limita a descrivere il presente: trasforma i dati in conoscenza, evolvendo verso modelli capaci di rivelare connessioni e dinamiche nascoste."
+        ];
+
+        const contenitore = document.getElementById("box-testo");
+
+        function mostraTestoCasuale() {
+            const indiceCasuale = Math.floor(Math.random() * frasi.length);
+            contenitore.textContent = frasi[indiceCasuale];
+        }
+
+        // Esegue la funzione subito al caricamento
+        mostraTestoCasuale();
+    </script>
+

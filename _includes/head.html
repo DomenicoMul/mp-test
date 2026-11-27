@@ -1,0 +1,48 @@
+{%- assign page_description = page.description | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign page_title = page.title | default: site.title -%}
+{%- assign social_title = page.og_title | default: page_title -%}
+{%- assign social_description = page.og_description | default: page_description -%}
+{%- assign social_image = page.og_image | default: page.image | default: page['img-link'] | default: site.image -%}
+{%- if social_image contains '.mp4' -%}{%- assign social_image = site.image -%}{%- endif -%}
+{%- assign canonical_path = page.canonical | default: page.url | replace: 'index.html', '' -%}
+{%- assign canonical_url = canonical_path | absolute_url -%}
+
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#39001d">
+  <title>{% if page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+  <meta name="description" content="{{ page_description | truncate: 250 | escape }}">
+  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | join: ', ' | default: page.keywords | escape }}">{% endif %}
+  <meta name="author" content="{{ page.author | default: site.author | escape }}">
+  {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:type" content="{{ page.og_type | default: 'website' }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{{ social_title | escape }}">
+  <meta property="og:description" content="{{ social_description | truncate: 200 | escape }}">
+  {% if social_image %}<meta property="og:image" content="{{ social_image | absolute_url }}">{% endif %}
+  {% if page.og_image_alt %}<meta property="og:image:alt" content="{{ page.og_image_alt | escape }}">{% endif %}
+  {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+  {% if page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+  <meta name="twitter:card" content="{% if social_image %}summary_large_image{% else %}summary{% endif %}">
+  {% if site.twitter_username != "" %}<meta name="twitter:site" content="@{{ site.twitter_username | escape }}">{% endif %}
+  <meta name="twitter:title" content="{{ social_title | escape }}">
+  <meta name="twitter:description" content="{{ social_description | truncate: 200 | escape }}">
+  {% if social_image %}<meta name="twitter:image" content="{{ social_image | absolute_url }}">{% endif %}
+
+  <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
+  {% if page.custom_css %}<link rel="stylesheet" href="{{ '/assets/css/' | append: page.custom_css | relative_url }}">{% endif %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":{{ site.author | jsonify }},"url":{{ site.url | jsonify }},"email":{{ site.email | jsonify }}}
+  </script> 
+  {% include analytics.html %} 
+</head>

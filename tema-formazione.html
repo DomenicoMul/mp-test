@@ -1,0 +1,130 @@
+---
+layout: page
+title: "Formazione"
+description: "Sviluppare conoscenze e capacità per il mondo che cambia."
+keywords: [formazione, scuola, università, competenze, apprendimento]
+og_image: /assets/images/icon/Formazione.png
+og_image_alt: "Tema Formazione"
+nav: temi
+custom_css: style-temi-page.css
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" style="background-color: #162584;" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle" style="color: #FFF;">
+                    <img src="{{ '/assets/images/icon/Formazione.png' | relative_url }}" alt="AI" class="temi-icon" style="margin-top: 20px; margin-bottom: 30px;" >
+                    <DIV>T E M I &nbsp; &rarr; &nbsp; F O R M A Z I O N E  </DIV>
+                </span>
+                <h2 class="section-title-big">Sviluppare conoscenze e capacità per il mondo che cambia</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="coral-books-section" style="background: #FFF!important;">
+        <div class="coral-container">
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">IL TEMA  </span>  
+                <p class="tema-testo">                   
+                    Ottenere una risposta è sempre più semplice. Comprenderla, verificarla e utilizzarla in una situazione nuova richiede apprendimento. Per questo la scuola non va semplicemente cambiata, va rivoluzionata.
+                    <br><br>
+                    La formazione è una dimensione permanente dell'esperienza umana, uno strumento essenziale per comprendere il cambiamento e affrontare le trasformazioni che interessano lavoro, tecnologia e società. Formarsi non significa soltanto acquisire conoscenze, ma sviluppare gli elementi per comprenderle, collegarle e utilizzarle in modo consapevole.
+                    <br><br>
+                    Le tecnologie digitali e l'intelligenza artificiale possono ampliare l'accesso ai contenuti, offrire spiegazioni e sostenere percorsi di studio differenti. Il loro impiego deve però essere guidato da obiettivi di apprendimento chiari. Non si tratta più soltanto di trasmettere conoscenze e riempire contenitori, ma di creare le condizioni affinché le persone possano apprendere, sperimentare e sviluppare il proprio potenziale.
+                    <br><br>
+                    Il docente progetta queste esperienze, seleziona i contenuti, offre riscontri e accompagna gli studenti nelle difficoltà. La relazione educativa permette di riconoscere progressi e incertezze e di adattare il percorso. Anche la valutazione deve rendere visibile il processo: come si è arrivati a una conclusione, quali ipotesi sono state adottate e quali limiti sono stati riconosciuti. Questo vale anche quando si utilizzano strumenti di intelligenza artificiale.
+                    <br><br>
+                    Questa sfida educativa non riguarda solo scuole e università, ma coinvolge anche imprese, istituzioni e organizzazioni, chiamate a promuovere una cultura dell'apprendimento continuo. L'obiettivo non è soltanto preparare le persone alle professioni esistenti, ma aiutarle ad affrontare scenari in costante cambiamento, valorizzando curiosità, spirito critico, creatività e capacità di sperimentazione. In questo contesto, docenti e formatori assumono un ruolo sempre più importante: non semplici trasmettitori di contenuti, ma facilitatori di percorsi di crescita, capaci di orientare, motivare e accompagnare ogni persona nello sviluppo del proprio potenziale. La tecnologia può ampliare le opportunità educative e rendere l'apprendimento più accessibile e personalizzato, ma resta uno strumento. È la relazione umana che continua a dare significato al percorso formativo, trasformando l'informazione in conoscenza e la conoscenza in crescita personale e professionale.
+                    <br><br>
+                    Nella mia attività didattica collego lo studio dell'economia e delle organizzazioni ai problemi che le persone incontrano e alle decisioni che devono prendere. L'obiettivo è sviluppare autonomia di giudizio e capacità di continuare ad apprendere: saper formulare una domanda, motivare una scelta e rivederla quando nuove evidenze lo richiedono.
+                    <br><br>
+                    Investire nella formazione significa investire nelle persone e nella loro capacità di costruire il futuro. Perché in un mondo che cambia continuamente, la competenza più importante non è sapere tutto, ma continuare a imparare. E trasformare ogni cambiamento in un'opportunità di crescita, innovazione e sviluppo umano.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Sezione relativa agli ultimi aggiornamenti -->
+    <section class="coral-books-section" style="background: #ece8e8!important;">
+        <div class="coral-container">
+<!--**** inizio pubblicazioni-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">pubblicazioni  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                    {% assign featured_publications = site.categories['Pubblicazioni']  | where_exp: "publication", "publication.tags contains 'Formazione'"  | sort: 'date'     | reverse %}
+                    {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pubblicazioni' | relative_url }}" class="tema-link" title="Archivio pubblicazioni">Archivio pubblicazioni <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pubblicazioni-->
+<!--**** inizio eventi-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">EVENTI  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">               
+                {% assign featured_publications = site.categories['Eventi']  | where_exp: "publication", "publication.tags contains 'Formazione'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/eventi' | relative_url }}" class="tema-link" title="Archivio eventi">Archivio eventi <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine eventi-->
+<!--**** inizio pillo(w)le-->
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">pillo(w)le  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                {% assign featured_publications = site.categories['Pillowle']  | where_exp: "publication", "publication.tags contains 'Formazione'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                 <!--fine-->
+                  <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pillowle-inside' | relative_url }}" class="tema-link" title="Archivio pillo(w)le">Archivio pillo(w)le <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pillo(w)le-->
+        </div>
+    </section>
+
+  {% include elenco-media.html %}

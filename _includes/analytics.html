@@ -1,0 +1,6 @@
+{% comment %}
+Inserire qui esclusivamente gli script di misurazione approvati (ad esempio GA4 o
+Matomo). L'include viene caricato in ogni pagina soltanto in produzione.
+{% endcomment %}
+{% if jekyll.environment == "production" %}
+{% endif %}

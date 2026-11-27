@@ -1,0 +1,109 @@
+---
+layout: page
+title: "Media"
+description: "Articoli, interviste, video e vodcast con Michele Petrocelli."
+keywords: [media, interviste, video, vodcast, innovazione]
+og_image: /assets/images/posts/Copertina-AI-e-Didattica.png
+og_image_alt: "Media di Michele Petrocelli"
+nav: media
+custom_css: style-media.css
+filtro_elenco_per_tema: Media
+
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle"> media</span>
+                <h2 class="section-title">Articoli, interviste e video</h2>
+                <div class="tratto"></div>
+               <br>
+            </div>
+        </div>
+    </section>
+
+
+  
+<section class="video-banner-section">
+    <div class="pillole-container">
+        <div class="video-panel">
+
+            <div class="video-left">
+                <span class="section-subtitle" style="color: #ed5342;">
+                    IN EVIDENZA
+                </span>
+                {% assign ultimo_media = site.categories['Media'] | sort: 'date' | reverse | first %}
+                <h2>{{ ultimo_media.title }}</h2>
+
+                <div style="color: #fff!important; margin-bottom: 20px;">
+                  {{ ultimo_media.content | strip_html | strip_newlines | truncate: 300 }}
+                </div>
+                <button
+                    class="filter-btn"
+                    style="background-color: #ed5342;"
+                    title="Guarda il video">
+                    <a href="{{ ultimo_media.url | relative_url }}" title="{{ publication.title }}">
+                        <i class="fa-solid fa-play"></i>&nbsp;Guarda il video                        
+                    </a>
+                </button>
+            </div>
+
+            <div class="video-right">
+                <img
+                    style="width: 100%;"
+                    src="{{ '/assets/images/' | append: ultimo_media.cover | relative_url }}"
+                    alt="{{ ultimo_media.image_alt | default: ultimo_media.title | escape }}"
+                    itemprop="image">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+       <section class="coral-books-section" >
+        
+        {% assign featured_publications = site.categories['Media'] | sort: 'date' | reverse | shift | limit: 7 %}
+        {% for publication in featured_publications limit: 10 %}
+            {% assign posizione = forloop.index0 | modulo: 2 %}
+            {% if posizione == 0 %}
+                <div class="coral-container">
+            {% endif %}
+
+            <div class="coral-half">
+                <div class="post-video">
+                    <div class="book-inner" style="align-items: stretch;">
+                        <div class="temi-video">
+
+
+
+
+                             <img style="width: 100%;" src=" {{ '/assets/images/' | append: publication.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image" >
+
+                            <div class="temi-video-title">
+                                <div style="font-size: 0.85rem; font-weight: 400; margin-bottom: 10px;">
+                                    Data pubblicazione: {{ publication.date | date: "%d/%m/%Y" }}
+                                </div>
+                                <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                                    {{ publication.title }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% assign posizione_successiva = forloop.index | modulo: 2 %}
+            {% if posizione_successiva == 0 %}
+                </div>
+            {% elsif forloop.last %}
+                <div class="coral-half"></div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+
+
+
+  {% include elenco-per-tema.html %}
+

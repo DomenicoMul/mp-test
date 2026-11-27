@@ -1,0 +1,269 @@
+---
+layout: page
+title: "Persone, AI e Strategic Foresight per governare il futuro"
+description: "Michele Petrocelli: persone, intelligenza artificiale e strategic foresight per governare il futuro."
+keywords:
+  - Michele Petrocelli
+  - intelligenza artificiale
+  - strategic foresight
+  - innovazione
+  - pubblica amministrazione
+og_type: website
+og_image: /assets/images/Banner-hp.jpg
+og_image_alt: "Persone, AI e Strategic Foresight per governare il futuro"
+nav: home
+custom_css: style-home.css
+---
+<!-- SEZIONE HERO (50% Corallo, 50% Immagine Unica al 100%) -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+<!-- Lato Sinistro: Blocco Corallo con Testo -->
+            <div class="hero-coral-card">
+                <h1> Persone, AI e Strategic Foresight per governare il</h1>
+                <div class="hero-signature">futuro</div>
+            </div>
+
+<!-- Lato Destro: Immagine Unica al 100% -->
+            <div class="hero-single-image">
+                <img src="{{ '/assets/images/Banner-hp.jpg' | relative_url }}" alt="Hero Immagine">
+            </div>
+        </div>
+    </section>
+
+<!-- Sezione Card / Temi (con frecce e swipe) -->
+    <section id="servizi" class="cards-section">
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle">Dati → Persone → Futuro</span>
+                <h2 class="section-title">I temi</h2>
+                <div class="tratto"></div>
+               <br>
+            </div>
+        </div>
+        <div class="cards-wrapper">
+            <!-- Freccia Sinistra -->
+            <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Scorri a sinistra">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+<!-- Contenitore delle Card Temi -->
+            <div class="cards-container" id="cardsContainer">
+                <div class="card card-1"  onclick="window.location.href='/tema-ai';">
+                    <div class="card-icon"><img src="{{ '/assets/images/icon/AI.png' | relative_url }}" alt="AI" class="temi-icon">   <!--<i class="fa-solid fa-laptop-code"></i>--></div>
+                    <h3>AI</h3>
+                    <p>Governare l’intelligenza artificiale per generare valore e innovazione.</p>
+                </div>
+                <div class="card card-2"  onclick="window.location.href='/tema-pa-post-digitale';">
+                    <div class="card-icon"><img src="{{ '/assets/images/icon/Valore-pubblico.png' | relative_url }}" alt="PA post-digitale" class="temi-icon"></div>
+                    <h3>PA post-digitale</h3>
+                    <p>Trasformare dati e conoscenza in valore pubblico.</p>
+                </div>
+                <div class="card card-4"  onclick="window.location.href='/tema-persone';">
+                    <div class="card-icon"><img src="{{ '/assets/images/icon/Persone.png' | relative_url }}" alt="Persone" class="temi-icon"></div>
+                    <h3>Persone</h3>
+                    <p>Competenze, leadership e cambiamento al centro delle organizzazioni.</p>
+                </div>
+                <div class="card card-3" onclick="window.location.href='/tema-futuro';">
+                    <div class="card-icon"><img src="{{ '/assets/images/icon/Futuro.png' | relative_url }}" alt="Futuro" class="temi-icon"></div>
+                    <h3>Futuro</h3>
+                    <p>Esplorare i futuri per orientare le decisioni di oggi.</p>
+                </div>
+                <div class="card card-5" onclick="window.location.href='/tema-formazione';">
+                    <div class="card-icon"><img src="{{ '/assets/images/icon/Formazione.png' | relative_url }}" alt="Formazione" class="temi-icon"></div>
+                    <h3>Formazione</h3>
+                    <p>Sviluppare conoscenze e capacità per il mondo che cambia.</p>
+                </div>
+            </div>
+
+            <!-- Freccia Destra -->
+            <button class="carousel-btn next-btn" id="nextBtn" aria-label="Scorri a destra">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Sezione Libri in Evidenza -->
+    <section class="coral-books-section">
+        <div class="coral-container">
+            {% assign featured_publications = site.categories['Pubblicazioni']  | where: 'is_libro', true | sort: 'date' | reverse %}
+            {% for publication in featured_publications limit: 2 %}
+            <div class="coral-half" style="background-color: #eae9e9; border-radius: 20px; position: relative; overflow: hidden;">
+                {% if forloop.first or publication.novita %}
+                  <div id="ribbon" style="position: absolute; top: 15px; right: -35px; width: 120px; height: 25px; background-color: red; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                      NOVIT&Agrave;
+                  </div>
+                {% endif %}
+                <DIV class="book-tag">{{ publication.editore }}</DIV>
+                <h2>{{ publication.title }}</h2>
+                <div class="book-inner">
+                    <div class="book-image">                      
+                        <img src="{{ '/assets/images/' | append: publication.copertina | relative_url }}" title="{{ publication.title | escape }}" alt="{{ publication.title | escape }}">
+                     </div>
+                    <div class="book-content">
+                        <p>{{ publication.sub-title | strip_html | truncate: 400 }}</p>
+                        <a href="{{ publication.url | relative_url }}" class="book-btn" title="Leggi scheda">LEGGI SCHEDA</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+
+        </div>
+        <div class="coral-container" style="margin-top: 80px;">
+            <div class="archive-btn-container">
+                <a href="{{ '/pubblicazioni' | relative_url }}" title="Vai all'elenco delle pubblicazioni" class="archive-btn">Elenco Pubblicazioni <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione: Ultimi Contenuti -->
+    <section class="latest-posts-section">
+        <div class="latest-container">
+            <div class="section-header">
+                <span class="section-subtitle">CRONOLOGIA AGGIORNAMENTI</span>
+                <h2 class="section-title">Ultimi contenuti</h2>
+                <div class="tratto"></div>
+            </div>
+            <div class="posts-carousel-wrapper">
+                <button class="post-carousel-btn post-prev-btn" id="postPrevBtn" aria-label="Post precedente">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+               <div class="posts-grid" id="postsContainer">
+
+    {% for category in site.categories %}
+        {% assign nome_categoria = category[0] %}
+        {% if nome_categoria == 'Pubblicazioni' %}
+         {% assign post_categoria = category[1] | where_exp: "post", "post.is_libro != true" %}
+        {% else %}
+            {% assign post_categoria = category[1] %}
+        {% endif %}
+        {% assign post_recente = post_categoria | sort: 'date' | reverse | first %}
+        {% if post_recente %}
+            {% assign primo_tag = post_recente.tags | first %}
+            {% assign primo_tag_css = primo_tag | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
+            <div class="post-card">
+                <div class="post-image">
+                {% if post_recente.cover != "" %}
+                    <img style="border-radius: 20px; margin-bottom: 40px; width: 100%;" src=" {{ '/assets/images/' | append: post_recente.cover | relative_url }}" alt="{{ post_recente.image_alt | default: post_recente.title | escape }}" itemprop="image" >
+                {% else %}
+                     <img style="border-radius: 20px; margin-bottom: 40px; width: 100%;" src=" {{ '/assets/images/default_img_post.jpeg' | append: post_recente.cover | relative_url }}" alt="{{ post_recente.image_alt | default: post_recente.title | escape }}" itemprop="image">
+                {% endif %}
+            </div>
+                <div class="post-body">
+                    <span class="post-category-tema-{{ primo_tag_css }}">
+                        <a href="{{ '/tema-' | append: primo_tag_css | append: '/' | relative_url }}">
+                            {{ primo_tag }}
+                        </a>
+                    </span>
+                    <h3>{{ post_recente.title }}</h3>
+                    <p>{{ post_recente.excerpt | strip_html | truncate: 200 }}</p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="{{ '/' | append: nome_categoria | downcase | replace: 'pillowle', 'pillowle-inside' | append: '/' | relative_url }}" class="post-link" style="background-color: #ddd; padding-left: 10px; padding-right: 10px; border:1px solid #ddd; border-radius: 5px;">
+                            Archivio {{ nome_categoria }}
+                        </a>
+
+                        <a href="{{ post_recente.url | relative_url }}"
+                           class="post-link"
+                           style="padding-left: 10px; padding-right: 10px; border:1px solid #39001d; border-radius: 5px;">
+                            Scopri di più <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+                <button class="post-carousel-btn post-next-btn" id="postNextBtn" aria-label="Post successivo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione: Prossime tappe (Timeline) -->
+    <section class="timeline-section">
+        <div class="timeline-container">
+            <div class="timeline-header-flex">
+               <div class="section-header">
+                    <span class="section-subtitle">EVENTI</span>
+                    <h2 class="section-title">Prossimi appuntamenti</h2>
+                    <div class="tratto"></div>
+                </div>
+                <div class="timeline-nav-buttons">
+                    <button class="timeline-btn timeline-prev" id="timelinePrevBtn" aria-label="Precedente">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="timeline-btn timeline-next" id="timelineNextBtn" aria-label="Successivo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="timeline-track-wrapper" id="timelineWrapper">
+                <div class="timeline-track">
+
+                    {% assign featured_events = site.categories['Eventi'] | sort: 'date' | reverse | slice: 0, 9 | reverse %}
+                    {% for publication in featured_events limit: 9 %}         
+                     {% assign primo_tag_eventi =  publication.tags | first  %}           
+                     {% assign primo_tag_eventi_css = primo_tag_eventi | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
+                    <div class="timeline-item">
+                        <div class="timeline-node"><span>{{ publication.date | date: "%d" | upcase }}</span></div>
+                        <div class="timeline-content">
+                            <span class="t-date-{ post_recente.tags | first }}"><i class="fa-solid fa-calendar-days"></i> {{ publication.date | date: "%b %Y" | upcase }}</span>
+                            <h3><a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">{{ publication.title }}</a></h3>
+                            <div class="t-tag tag-{{ primo_tag_eventi_css }}"><a href="{{ '/tema-' | append: primo_tag_eventi_css | downcase | append: '/' | relative_url }}">{{ primo_tag_eventi }}</a></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione: Pillo(w)le Banner -->
+    <section class="pillole-banner-section">
+        <div class="pillole-container">
+            <div class="pillole-panel">
+                <div class="pillole-left">
+                    <h2>
+                        Pillo(w)le: la comfort zone dedicata all’innovazione
+                    </h2>
+                    <div class="tratto"></div>
+                     <h3>
+                         Un progetto editoriale per raccontare, in modo semplice e diretto, idee, sfide e opportunità del nostro tempo
+                    </h3>
+                </div>
+
+                <div class="pillole-right">
+                    <div class="pillole-icons-grid">
+                        <div class="p-icon-item">
+                            <div class="p-icon-circle"><i class="fa-solid fa-lightbulb"></i></div>
+                            <span>I D E E</span>
+                        </div>
+                        <div class="p-icon-item">
+                            <div class="p-icon-circle"><i class="fa-solid fa-puzzle-piece"></i></div>
+                            <span>c o n c e t t i</span>
+                        </div>
+                        <div class="p-icon-item">
+                            <div class="p-icon-circle"><i class="fa-solid fa-clock"></i></div>
+                            <span>p o c h i <BR> m i n u t i</span>
+                        </div>
+                        <div class="p-icon-item">
+                            <div class="p-icon-circle"><i class="fa-solid fa-bolt"></i></div>
+                            <span>g r a n d e <Br>i m p a t t o</span>
+                        </div>
+                    </div>
+                    <div class="pillole-btn-wrapper">
+                        <a href="{{ '/pillowle' | relative_url }}" class="pillole-action-btn">Scopri di pi&ugrave; </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pillowle-signature">Il futuro non si aspetta,<br> si costruisce.</div>
+        </div>
+    </section>

@@ -1,0 +1,55 @@
+   <!-- Sezione Media ultimi 2 pubblicati -->
+   
+
+
+
+    
+
+       <section class="coral-books-section" style="background: #fff!important;">
+
+         <div class="coral-container">
+            <DIV style="margin-bottom: 30px; width: 100%;">
+                <span class="section-subtitle">CONTENUTI MULTIMEDIALI</span>
+                    <hr style="border: none; height: 2px; background-color: #39001d!important;">
+                      <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                       <a href="/media" class="tema-link" title="Archivio pubblicazioni">Archivio media <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </DIV>
+        </div>
+
+        
+        {% assign featured_publications = site.categories['Media'] | sort: 'date' | reverse | limit: 4 %}
+        {% for publication in featured_publications limit: 4 %}
+            {% assign posizione = forloop.index0 | modulo: 2 %}
+            {% if posizione == 0 %}
+                <div class="coral-container">
+            {% endif %}
+
+            <div class="coral-half">
+                <div class="post-video">
+                    <div class="book-inner" style="align-items: stretch;">
+                        <div class="temi-video">
+                             <img style="width: 100%;" src=" {{ '/assets/images/' | append: publication.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image" >
+
+                            <div class="temi-video-title">
+                                <div style="font-size: 0.85rem; font-weight: 400; margin-bottom: 10px;">
+                                    Data pubblicazione: {{ publication.date | date: "%d/%m/%Y" }}
+                                </div>
+                                <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                                    {{ publication.title }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% assign posizione_successiva = forloop.index | modulo: 2 %}
+            {% if posizione_successiva == 0 %}
+                </div>
+            {% elsif forloop.last %}
+                <div class="coral-half"></div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+

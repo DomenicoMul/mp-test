@@ -1,0 +1,22 @@
+{%- assign active_nav = page.nav | default: '' -%}
+<header id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
+    <nav class="nav-menu" id="navMenu" aria-label="Navigazione principale">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}"{% if active_nav == 'home' %} class="active"{% endif %}>Home</a></li>
+        <li><a href="{{ '/profilo' | relative_url }}"{% if active_nav == 'profilo' %} class="active"{% endif %}>Profilo</a></li>
+        <li><a href="{{ '/temi' | relative_url }}"{% if active_nav == 'temi' %} class="active"{% endif %}>Temi</a></li>
+        <li><a href="{{ '/pubblicazioni' | relative_url }}"{% if active_nav == 'pubblicazioni' %} class="active"{% endif %}>Pubblicazioni</a></li>
+        <li><a href="{{ '/eventi' | relative_url }}"{% if active_nav == 'eventi' %} class="active"{% endif %}>Eventi</a></li>
+        <li><a href="{{ '/media' | relative_url }}"{% if active_nav == 'media' %} class="active"{% endif %}>Media</a></li>
+        <li><a href="{{ '/pillowle' | relative_url }}"{% if active_nav == 'pillowle' %} class="active"{% endif %}>Pillo(w)le</a></li>
+        <li><a href="{{ '/' | relative_url }}#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-search"><button type="button" onclick="window.location.href='{{ '/ricerca' | relative_url }}';" aria-label="Cerca" title="Ricerca"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button></div>
+      <button class="nav-toggle" id="mobileMenuToggle" aria-label="Apri menu" aria-controls="navMenu" aria-expanded="false" type="button"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,21 @@
+{% include home-scripts.html %}
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const resultItems = document.querySelectorAll('.post-id');
+  let activeFilter = 'all';
+  const updateResults = () => {
+    const query = searchInput.value.toLowerCase().trim();
+    resultItems.forEach((item) => {
+      const categories = item.dataset.category.toLowerCase();
+      const content = item.textContent.toLowerCase();
+      item.hidden = !((activeFilter === 'all' || categories.includes(activeFilter.toLowerCase())) && content.includes(query));
+    });
+  };
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    activeFilter = button.dataset.filter;
+    filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+    updateResults();
+  }));
+  searchInput.addEventListener('input', updateResults);
+</script>

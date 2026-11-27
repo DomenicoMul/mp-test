@@ -1,0 +1,17 @@
+{% assign modified = page.last_modified_at | default: page.date %}
+{% assign schema_image = page.og_image | default: page.image | default: page['img-link'] %}
+{% if schema_image contains '.mp4' %}{% assign schema_image = nil %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: page.excerpt | strip_html | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ modified | date_to_xmlschema | jsonify }},
+  "author": { "@type": "Person", "name": {{ page.author | jsonify }} },
+  "publisher": { "@type": "Person", "name": {{ site.author | jsonify }} }
+  {% if schema_image %}, "image": {{ schema_image | absolute_url | jsonify }}{% endif %}
+}
+</script>

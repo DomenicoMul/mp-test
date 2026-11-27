@@ -1,0 +1,76 @@
+---
+layout: page
+title: "Archivio Pillo(w)le"
+description: "Tutte le Pillo(w)le: idee e concetti chiave per comprendere l’innovazione."
+keywords: [Pillo(w)le, archivio, innovazione, AI, futuro]
+og_image: /assets/images/pillowle/PILLOWLA25-1-400x225.png
+og_image_alt: "Archivio Pillo(w)le"
+nav: pillowle
+custom_css: style-pillowle-inside.css
+filtro_elenco_per_tema: Pillowle
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle">P i l l o ( w ) l e </span>
+                <h2 class="section-title">Un format pensato per spiegare, con parole semplici, temi e concetti chiave sull’innovazione</h2>
+                <div class="tratto"></div>
+
+               <br>
+            </div>
+        </div>
+
+
+    </section>
+
+
+
+    <!-- Sezione: Ultimi Contenuti -->
+    <section class="latest-posts-section" style="background-color: #f5eaea;">
+        <div class="latest-container">
+            <div class="section-header">
+                <span class="section-subtitle">ULTIME PILLO(W)LE</span>
+
+            </div>
+
+            <div class="posts-carousel-wrapper">
+                <button class="post-carousel-btn post-prev-btn" id="postPrevBtn" aria-label="Post precedente">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="posts-grid" id="postsContainer">
+                    {% assign featured_publications = site.categories['Pillowle'] | sort: 'date' | reverse | slice: 0, 6 %}
+                    {% for publication in featured_publications %}
+                        {% assign primo_tag = publication.tags | first %}
+                        {% assign primo_tag_css = primo_tag | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
+                        <div class="post-card">
+                            <div class="post-image">
+                                <img src="{{ '/assets/images/' | append: publication.cover | relative_url }}"
+                                    alt="{{ publication.title }}"
+                                    title="{{ publication.title }}">
+                            </div>
+                            <div class="post-body">
+                                <span class="post-category-tema-{{ primo_tag_css }}" >
+                                    <a href="{{ '/tema-' | append: primo_tag | append: '/' | relative_url }}">{{ primo_tag }}</a>
+                                </span>
+                                <h3>{{ publication.title }}</h3>
+                                <a href="{{ publication.url | relative_url }}" class="post-link">
+                                    Leggi di più <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                 {% endfor %}
+                </div>
+
+                <button class="post-carousel-btn post-next-btn" id="postNextBtn" aria-label="Post successivo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+
+        </div>
+    </section>
+
+
+  {% include elenco-per-tema.html %}
+

@@ -1,0 +1,20 @@
+---
+layout: default
+title: "Pagina non trovata"
+description: "La pagina richiesta non è disponibile."
+permalink: /404.html
+sitemap: false
+noindex: true
+custom_css: style-home.css
+---
+  {% include header.html %}
+  <main class="hero-section">
+    <div class="hero-container">
+      <div class="hero-coral-card">
+        <h1>Pagina non trovata</h1>
+        <p>La pagina richiesta non è disponibile oppure è stata spostata.</p>
+        <p><a href="{{ '/' | relative_url }}" class="pillole-action-btn">Torna alla home</a></p>
+      </div>
+    </div>
+  </main>
+  {% include footer.html %}

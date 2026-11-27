@@ -1,0 +1,67 @@
+{% include head.html %}
+<body>
+  {% include header.html %}
+  {% assign cover = page['img-link'] %}
+  {% assign categories = page.categories | default: page.category | default: empty %}
+  {% assign modified = page.last_modified_at | default: page.date %}
+  {% assign schema_image = page.og_image | default: page.image | default: page['img-link'] %}
+  {% if schema_image contains '.mp4' %}{% assign schema_image = nil %}{% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | default: page.excerpt | strip_html | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ modified | date_to_xmlschema | jsonify }},
+    "author": { "@type": "Person", "name": {{ page.author | jsonify }} },
+    "publisher": { "@type": "Person", "name": {{ site.author | jsonify }} }
+    {% if schema_image %}, "image": {{ schema_image | absolute_url | jsonify }}{% endif %}
+  }
+  </script>
+  <main>
+    <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+      <meta itemprop="mainEntityOfPage" content="{{ page.url | absolute_url }}">
+      <meta itemprop="dateModified" content="{{ modified | date_to_xmlschema }}">
+      <header class="hero-section post-header">
+        <div class="hero-container">
+          {% if cover %}
+            <div class="hero-single-image">
+              {% if cover contains '.mp4' %}
+                <video controls preload="metadata" aria-label="Contenuto video associato all'articolo"><source src="{{ cover }}" type="video/mp4">Il tuo browser non supporta il video HTML5.</video>
+              {% else %}
+                <img src="{{ cover }}" alt="{{ page.image_alt | default: page.title | escape }}" itemprop="image">
+              {% endif %}
+            </div>
+          {% endif %}
+          <div class="hero-profilo-card">
+            <p class="section-subtitle"><time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%d/%m/%Y' }}</time></p>
+            <h1 itemprop="headline">{{ page.title }}</h1>
+            {% if page.sub-title %}<p class="testo-profilo-sub" itemprop="description">{{ page.sub-title }}</p>{% endif %}
+            <p class="testo-profilo-sub"><span itemprop="author" itemscope itemtype="https://schema.org/Person">Di <span itemprop="name">{{ page.author }}</span></span></p>
+            {% if categories != empty %}<div class="post-taxonomy" aria-label="Categorie">{% for category in categories %}<a href="{{ '/blog/#categoria-' | append: category | slugify | relative_url }}" rel="tag">{{ category }}</a>{% endfor %}</div>{% endif %}
+          </div>
+        </div>
+      </header>
+      <div class="about-timeline-container">
+        <div class="about-text-side post-content" itemprop="articleBody">
+          {{ content }}
+        </div>
+      </div>
+      <footer class="post-footer">
+        {% if page.tags.size > 0 %}<nav class="post-tags" aria-label="Tag dell'articolo"><strong>Tag:</strong>{% for tag in page.tags %}<a href="{{ '/blog/#tag-' | append: tag | slugify | relative_url }}" rel="tag">{{ tag }}</a>{% endfor %}</nav>{% endif %}
+        <nav class="post-navigation" aria-label="Navigazione tra articoli">
+          {% if page.next %}<a href="{{ page.next.url | relative_url }}">← Articolo precedente</a>{% endif %}
+          <a href="{{ '/blog/' | relative_url }}">Tutti gli articoli</a>
+          {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">Articolo successivo →</a>{% endif %}
+        </nav>
+      </footer>
+      <div hidden itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="{{ site.title }}"><meta itemprop="url" content="{{ site.url }}"></div>
+    </article>
+  </main>
+  {% include contact.html %}
+  {% include footer.html %}
+  {% include home-scripts.html %}
+</body>
+</html>

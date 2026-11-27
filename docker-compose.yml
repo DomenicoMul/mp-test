@@ -1,0 +1,17 @@
+services:
+  jekyll:
+    build: .
+    ports:
+      - "4000:4000"
+      - "35729:35729"
+    volumes:
+      - .:/site
+      - gems:/usr/local/bundle   # gems cached — non si reinstallano ad ogni avvio
+    environment:
+      JEKYLL_ENV: development
+    command: >
+      sh -c "bundle check || bundle install;
+      bundle exec jekyll serve --host 0.0.0.0 --livereload --force_polling"
+
+volumes:
+  gems:

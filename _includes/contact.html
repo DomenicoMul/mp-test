@@ -1,0 +1,10 @@
+<section id="contatti" class="contact-section">
+  <div class="contact-card">
+    <div class="contact-info"><h2 class="section-title">Restiamo in contatto</h2><div class="tratto"></div></div>
+    <div class="contact-buttons">
+      <a href="mailto:{{ site.email }}" class="contact-btn" aria-label="Invia un'email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      {% if site.linkedin_url != "" %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="contact-btn" aria-label="Profilo LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>{% endif %}
+      {% if site.youtube_url != "" %}<a href="#"  onclick="alert('A breve il nuovo canale youtube.');" target="_blank" rel="noopener noreferrer" class="contact-btn" aria-label="Canale YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>{% endif %}
+    </div>
+  </div>
+</section>

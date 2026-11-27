@@ -1,0 +1,59 @@
+{% assign filtro = page.filtro_elenco_per_tema %}
+{% if filtro %}
+  {% assign elementi_elenco = site.categories[filtro] | sort: 'date' | reverse %}
+  {% assign descrizione_pagina = "Elenco per tema" %}
+{% else %}
+  {% assign elementi_elenco = site.posts %}
+  {% assign filtro = "RICERCA" %}
+  {% assign descrizione_pagina = "Esplora i contenuti" %}
+  {% assign verificapagina = "Ricerca" %}
+{% endif %}
+
+<!-- Sezione Corallo con Libri in Evidenza -->
+<section class="coral-books-section" style="background: #fff!important;">
+  <div class="coral-container">
+    <!--**** inizio elenco per tema-->
+    <div class="coral-half">
+      <span class="section-subtitle" style="color: #39001d;">{{ filtro | default: 'CONTENUTI' | upcase }}</span>
+      <div class="section-title">{{ descrizione_pagina }}</div>
+      {% if verificapagina %}
+        <div class="tratto"></div>
+        <p>Tutti i materiali in un unico spazio, da consultare e condividere.</p>
+        <br>
+        {% endif %}
+      <!-- Barra di ricerca in tempo reale -->
+      <div style="margin: 15px 10px;">
+        <input type="text" id="searchInput" placeholder="{{ filtro | default: 'contenuti' | upcase }}: Cosa vuoi cercare?" style="width: 100%; padding: 12px 20px; border-radius: 20px; border: 1px solid #d1d0d0; outline: none; font-size: 0.9rem; box-sizing: border-box; margin-bottom: 20px;">
+      </div>
+
+      <div style="margin: 10px 10px;">
+        <button data-filter="all" class="filter-btn active" style="background-color: #12021f;" title="Tutte le {{ filtro | default: 'pubblicazioni' | downcase }}">Tutte</button>
+        <button data-filter="AI" class="filter-btn" style="background-color: #7030a0;" title="AI">AI</button>
+        <button data-filter="PA Post-Digitale" class="filter-btn" style="background-color: #dd5e4b;" title="PA Post-Digitale">PA Post-Digitale</button>
+        <button data-filter="Persone" class="filter-btn" style="background-color: #df998d;" title="Persone">Persone</button>
+        <button data-filter="Futuro" class="filter-btn" style="background-color: #5b9de9;" title="Futuro">Futuro</button>
+        <button data-filter="Formazione" class="filter-btn" style="background-color: #162584;" title="Formazione">Formazione</button>
+      </div>
+      <hr style="border: none; height: 2px; background-color: #39001d;">
+
+      {% for elemento in elementi_elenco %}
+     
+      <div class="post-id" data-category="{{ elemento.tags | join: ' ' | escape }}">
+     
+     <a href="{{ elemento.url | relative_url }}" >
+        <div class="book-inner" style="align-items: stretch;">
+          <div class="temi-news-left">
+            {{ elemento.date | date: '%Y' }}
+          </div>
+          <div class="temi-news-right">
+            {{ elemento.title | escape }}
+          </div>
+        </div>
+        </a>
+        <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+      </div>
+      {% endfor %}
+    </div>
+    <!--**** fine elenco per tema-->
+  </div>
+</section>

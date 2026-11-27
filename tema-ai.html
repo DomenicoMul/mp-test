@@ -1,0 +1,126 @@
+---
+layout: page
+title: "AI"
+description: "Governare l’intelligenza artificiale per generare valore e innovazione."
+keywords: [AI, intelligenza artificiale, innovazione, etica, dati]
+og_image: /assets/images/icon/AI.png
+og_image_alt: "Tema AI"
+nav: temi
+custom_css: style-temi-page.css
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" style="background-color: #7030a0;" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle" style="color: #FFF;">
+                    <img src="{{ '/assets/images/icon/AI.png' | relative_url }}" alt="AI" class="temi-icon" style="margin-top: 20px; margin-bottom: 30px;" >
+                    <DIV>T E M I &nbsp; &rarr; &nbsp; A I </DIV>
+                </span>
+                <h2 class="section-title-big">Governare l’intelligenza artificiale per generare valore e innovazione</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="coral-books-section" style="background: #FFF!important;">
+        <div class="coral-container">
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">IL TEMA</span>
+                <p class="tema-testo">
+                    L'intelligenza artificiale sta modificando il modo in cui produciamo conoscenza, prendiamo decisioni, organizziamo il lavoro e progettiamo servizi. Per questo comprenderne il potenziale significa andare oltre i suoi aspetti tecnici: dati, algoritmi e sistemi intelligenti incidono sui processi decisionali e contribuiscono a definire opportunità, priorità e modelli di sviluppo.
+                    <br><br>
+                    Ogni tecnologia incorpora una visione del futuro. Le piattaforme che utilizziamo, gli strumenti che adottiamo e gli algoritmi che guidano sempre più attività riflettono scelte progettuali, valori e obiettivi. Il futuro che viviamo oggi è il risultato di decisioni che qualcuno ha preso in passato; quello che costruiremo dipenderà dalle decisioni che sapremo prendere oggi.
+                    <br><br>
+                    L'intelligenza artificiale può amplificare enormemente la nostra capacità di elaborare informazioni, riconoscere schemi e affrontare problemi complessi. Ma esiste una dimensione che rimane profondamente umana: attribuire significato ai dati, interpretare i contesti, valutare le implicazioni delle scelte e assumerne la responsabilità. La vera sfida, quindi, non consiste nell'adottare nuove tecnologie, ma nello sviluppare le competenze necessarie per utilizzarle in modo consapevole. In un mondo in cui l'accesso alle informazioni è sempre più abbondante, ciò che fa la differenza non è disporre di più dati, ma possedere maggiore capacità di giudizio, visione strategica e pensiero critico.
+                    <br><br>
+                    Questa sfida è collettiva e riguarda imprese, istituzioni, scuole e cittadini. Riguarda il modo in cui progettiamo organizzazioni, formiamo le nuove generazioni e orientiamo l'innovazione verso obiettivi condivisi.
+                    <br><br>
+                    Governare l'intelligenza artificiale significa quindi creare le condizioni affinché il progresso tecnologico generi valore economico, sociale e pubblico, mantenendo la persona al centro dei processi decisionali. Il potenziale dell'AI è straordinario, ma il suo impatto dipenderà dalle scelte che saremo in grado di compiere e dalla responsabilità con cui decideremo di utilizzarla.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+ <!-- Sezione relativa agli ultimi aggiornamenti -->
+    <section class="coral-books-section" style="background: #ece8e8!important;">
+        <div class="coral-container">
+<!--**** inizio pubblicazioni-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">pubblicazioni  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                    {% assign featured_publications = site.categories['Pubblicazioni']  | where_exp: "publication", "publication.tags contains 'AI'"  | sort: 'date'     | reverse %}
+                    {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pubblicazioni' | relative_url }}" class="tema-link" title="Archivio pubblicazioni">Archivio pubblicazioni <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pubblicazioni-->
+<!--**** inizio eventi-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">EVENTI  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">               
+                {% assign featured_publications = site.categories['Eventi']  | where_exp: "publication", "publication.tags contains 'AI'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;"> 
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/eventi' | relative_url }}" class="tema-link" title="Archivio eventi">Archivio eventi <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine eventi-->
+<!--**** inizio pillo(w)le-->
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">pillo(w)le  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                {% assign featured_publications = site.categories['Pillowle']  | where_exp: "publication", "publication.tags contains 'AI'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                 <!--fine-->
+                  <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pillowle-inside' | relative_url }}" class="tema-link" title="Archivio pillo(w)le">Archivio pillo(w)le <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pillo(w)le-->
+        </div>
+    </section>
+
+  {% include elenco-media.html %}

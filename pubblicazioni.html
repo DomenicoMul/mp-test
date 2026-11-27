@@ -1,0 +1,119 @@
+---
+layout: page
+title: "Pubblicazioni"
+description: "Libri e contributi di Michele Petrocelli su tecnologia, persone, società, futuro e pubblica amministrazione."
+keywords: [pubblicazioni, libri, innovazione, intelligenza artificiale, futuro]
+og_image: /assets/images/book-2.png
+og_image_alt: "Pubblicazioni di Michele Petrocelli"
+nav: pubblicazioni
+custom_css: style-pubblicazioni.css
+filtro_elenco_per_tema: Pubblicazioni
+
+
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" >
+        <div class="temi-container">
+                <div class="section-header">
+                <span class="section-subtitle">P U B B L I C A Z I O N I </span>
+                <h2 class="section-title">Libri e contributi chiave</h2>
+                <div class="tratto"></div>
+               <br>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sezione Corallo con Libri in Evidenza -->
+    <section class="coral-books-section">
+        <div class="coral-container" style="margin-bottom: 50px;">
+            
+            {% assign featured_publications = site.categories['Pubblicazioni'] | where: 'is_libro', true | sort: 'date' | reverse %}
+
+            {% for publication in featured_publications limit: 3 %}
+            <div class="coral-half" style="background-color: #eae9e9; border-radius: 20px; position: relative; overflow: hidden;">
+                {% if forloop.first or publication.novita %}
+                <div id="ribbon" style="position: absolute; top: 15px; right: -35px; width: 120px; height: 25px; background-color: red; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                    NOVITÀ
+                </div>
+                {% endif %}
+                <div class="book-inner">
+                    <div class="book-image">    
+                    {% if publication.copertina != nil and publication.copertina != "" %}                           
+                        <img src="{{ '/assets/images/' | append: publication.copertina | relative_url }}" alt="{{ publication.title | escape }}">
+                   {% else %}
+                         <img src="/assets/images/pubblicazioni/copertina_generica.png" alt="{{ publication.title | escape }}">
+                    {% endif %}   
+                    </div>
+                    <div class="book-content">
+                        <div class="pubblicazioni-book-tag">{{ publication.editore }}</div>
+                        <div class="pubblicazioni-libri-title">{{ publication.title }}</div>                      
+                        <a href="{{ publication.url | relative_url }}" class="book-btn" style="margin-top: 20px;">LEGGI SCHEDA</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </section> 
+
+
+
+    
+    <!-- Sezione: Ultimi Contenuti -->
+    <section class="latest-posts-section" style="background-color: #f5eaea;">
+        <div class="latest-container">
+            <div class="section-header">
+                <span class="section-subtitle">CRONOLOGIA PUBBLICAZIONI</span>
+                <h2 class="section-title">Ultimi contenuti</h2>
+                <div class="tratto"></div>
+            </div>
+
+            <div class="posts-carousel-wrapper">
+                <button class="post-carousel-btn post-prev-btn" id="postPrevBtn" aria-label="Post precedente">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="posts-grid" id="postsContainer">
+                    {% assign featured_publications = site.categories['Pubblicazioni'] | where_exp: "post", "post.is_libro != true" | sort: 'date' | reverse | slice: 0, 5 %}
+                    {% for publication in featured_publications %}
+                        {% assign primo_tag = publication.tags | first  %}
+                        {% assign primo_tag_css = primo_tag | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
+                        {% assign nome_categoria = 'Eventi' %}
+                        <div class="post-card">
+                            <div class="post-image">
+                                {% if publication.cover != "" %}
+                                    <img style="width: 100%;" src=" {{ '/assets/images/' | append: publication.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image" >
+                                {% else %}
+                                    <img style="width: 100%;" src=" {{ '/assets/images/default_img_post.jpeg' | append: post_recente.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image">
+                                {% endif %}
+
+                            </div>    
+                           
+
+                            <div class="post-body">
+                                <span class="post-category-tema-{{ primo_tag_css }}">
+                                    <a href="{{ '/tema-' | append: primo_tag_css | append: '/' | relative_url }}">{{ primo_tag }}</a>
+                                </span>
+                                <h3>{{ publication.title }}</h3>
+                                <p>{{ publication.excerpt | strip_html | truncate: 100 }}</p>
+
+                                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                   
+                                    <a href="{{ publication.url | relative_url }}" class="post-link" style="padding-left: 10px; padding-right: 10px; border: 1px solid #39001d; border-radius: 5px;">
+                                        Scopri di più <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <button class="post-carousel-btn post-next-btn" id="postNextBtn" aria-label="Post successivo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+
+        </div>
+    </section>
+    
+    {% include elenco-per-tema.html %}

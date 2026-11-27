@@ -1,0 +1,252 @@
+/* --- SEZIONE HERO (LAYOUT 50% - 50%) --- */
+.hero-section {
+    width: 100%;
+    max-height: 80vh;
+    background-color: #1a1a1a;
+    display: flex;
+    align-items: stretch;
+    padding-top: 70px;
+    overflow: hidden;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.hero-profilo-card {
+    flex: 0 0 50%;
+    background-color: #fff;
+    color: #39001d;
+    padding: 80px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-profilo-card h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 4.2cqw, 64px);
+    line-height: 1.08;
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: #39001d;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+}
+
+.testo-profilo-sub {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.archive-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.archive-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Immagine & Video Hero */
+.hero-single-image {
+    flex: 0 0 50%;
+    height: calc(80vh - 70px);
+    overflow: hidden;
+}
+
+.hero-single-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-single-video {
+    position: relative;
+    flex: 0 0 50%;
+    height: calc(80vh - 70px);
+    overflow: hidden;
+    background-color: #000;
+}
+
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.btn-apri-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent !important;
+    border: 2px solid #fff;
+    color: #ede9cf;
+    padding: 15px 35px;
+    font-size: 1.8rem;
+    border-radius: 40px;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-apri-video:hover {
+    background-color: #ed5342 !important;
+    color: #fff;
+    border-color: #ed5342;
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* --- SEZIONE INNOVAZIONE DA TIFFANY --- */
+.tiffany-banner-section {
+    width: 100%;
+    padding: 80px 20px;
+    background-color: #fff;
+}
+
+.tiffany-title {
+    text-align: center;
+    margin: 0 auto 15px auto;
+    padding: 10px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4cqw, 42px);
+    line-height: 1.1;
+    font-weight: 400;
+    color: #39001d;
+    max-width: 800px;
+    letter-spacing: -0.02em;
+}
+
+.tiffany-sub-title {
+    text-align: center;
+    margin: 0 auto 50px auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #39001d;
+    max-width: 900px;
+    padding: 0 15px;
+}
+
+.pillole-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tiffany-panel {
+    background-color: #fff;
+    background-size: cover;
+    background-position: center;
+    min-height: 450px;
+    padding: 10px 80px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    height: 650px;
+}
+
+.pillole-left {
+    flex: 1;
+    z-index: 2;
+}
+
+.lavagna {
+    max-width: 47%;
+    font-weight: 500; 
+    color: #39001d;    
+    padding: 30px;
+    padding-top: 40px;  
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(18px, 4cqw, 24px);
+    line-height: 1.3;
+    letter-spacing: -0.02em; 
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (SPECIFICHE)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .hero-profilo-card {
+        padding: 60px 40px;
+    }
+
+    .lavagna {
+        max-width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        max-height: none;
+        height: auto;
+    }
+
+    .hero-container {
+        flex-direction: column;
+    }
+
+    .hero-profilo-card {
+        flex: 1 0 auto;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .hero-profilo-card h1 {
+        font-size: 2.2rem;
+    }
+
+    .archive-btn {
+        margin: 0 auto;
+    }
+
+    .hero-single-image,
+    .hero-single-video {
+        flex: 1 0 auto;
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .tiffany-banner-section {
+        padding: 50px 15px;
+    }
+
+    .tiffany-panel {
+        padding: 30px 20px;
+        min-height: 350px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .lavagna {
+        max-width: 50%;
+        font-weight: 500; 
+        color: #39001d;    
+        padding: 10px;  
+        font-family: 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        line-height: 1.2;
+        letter-spacing: -0.02em; 
+    }
+}

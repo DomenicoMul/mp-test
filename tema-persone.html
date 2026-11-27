@@ -1,0 +1,129 @@
+---
+layout: page
+title: "Persone"
+description: "Competenze, leadership e cambiamento al centro delle organizzazioni."
+keywords: [persone, competenze, leadership, organizzazioni, cambiamento]
+og_image: /assets/images/icon/Persone.png
+og_image_alt: "Tema Persone"
+nav: temi
+custom_css: style-temi-page.css
+---
+<!-- Sezione: Pillo(w)le Banner -->
+    <section  class="temi-section" style="background-color: #df998d;" >
+        <div class="temi-container">
+            <div class="section-header">
+                <span class="section-subtitle" style="color: #FFF;">
+                    <img src="{{ '/assets/images/icon/Persone.png' | relative_url }}" alt="AI" class="temi-icon" style="margin-top: 20px; margin-bottom: 30px;" >
+                    <DIV>T E M I &nbsp; &rarr; &nbsp; P E R S O N E </DIV>
+                </span>
+                <h2 class="section-title-big">Competenze, leadership e cambiamento al centro delle organizzazioni</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="coral-books-section" style="background: #FFF!important;">
+        <div class="coral-container">
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">il tema  </span>
+                <p class="tema-testo">
+                    Le competenze delle persone diventano una capacità dell'organizzazione quando possono essere messe in relazione e tradotte in azione. Sono le persone a interpretare il cambiamento, a dare significato alle informazioni, a trasformare la conoscenza in decisioni e le idee in innovazione. La capacità di evolvere, quindi, dipende soprattutto da quanto le organizzazioni riescono a sviluppare, valorizzare e mettere in relazione le competenze delle persone che ne fanno parte.
+                    <br><br>
+                    Le organizzazioni che innovano sono, prima di tutto, organizzazioni che apprendono. Ambienti in cui la conoscenza circola, le competenze si contaminano e l'esperienza individuale diventa patrimonio comune. L'innovazione non nasce infatti da un'intuizione isolata, ma dall'incontro tra persone, idee e prospettive differenti, all'interno di una cultura che valorizza il confronto, la collaborazione e la sperimentazione.
+                    <br><br>
+                    Al centro di questo processo si trova il gruppo. È lì che la conoscenza si trasforma in azione, che le competenze individuali si combinano e diventano patrimonio collettivo. Quando le persone condividono obiettivi, responsabilità e fiducia reciproca, si creano le condizioni per l'apprendimento continuo e per l'innovazione diffusa. E in questo contesto si modifica anche il significato della leadership: guidare significa creare le condizioni affinché le persone possano
+                    <br><br>
+                    esprimere il proprio potenziale e co-definire il proprio contributo nell’organizzazione. Il leader è chiamato a sviluppare autonomia, favorire la crescita delle competenze, alimentare la fiducia e costruire un contesto in cui ciascuno possa contribuire al raggiungimento di una visione condivisa.
+                    <br><br>
+                    All'interno di questo processo, l’intelligenza artificiale può accelerare l'accesso alla conoscenza, supportare l'apprendimento e amplificare le capacità delle persone. Non sostituisce, però, ciò che rende l'essere umano insostituibile: la capacità di attribuire significato alle informazioni, esercitare il giudizio, elaborare idee e immaginare soluzioni nuove. Il valore nasce dall'integrazione tra intelligenza umana e tecnologie, non dalla sostituzione dell'una con l'altra.
+                    <br><br>
+                    Le organizzazioni più efficaci sono quelle che riescono a coniugare competenze, autonomia e senso di appartenenza. Perché, anche nell'era dell'intelligenza artificiale, sono le persone, attraverso la loro capacità di apprendere, creare e collaborare, a determinare il futuro delle organizzazioni.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Sezione relativa agli ultimi aggiornamenti -->
+    <section class="coral-books-section" style="background: #ece8e8!important;">
+        <div class="coral-container">
+<!--**** inizio pubblicazioni-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">pubblicazioni  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                    {% assign featured_publications = site.categories['Pubblicazioni']  | where_exp: "publication", "publication.tags contains 'Persone'"  | sort: 'date'     | reverse %}
+                    {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pubblicazioni' | relative_url }}" class="tema-link" title="Archivio pubblicazioni">Archivio pubblicazioni <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pubblicazioni-->
+<!--**** inizio eventi-->
+            <div class="coral-half">
+               <span class="section-subtitle" style="color: #39001d;">EVENTI  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">               
+                {% assign featured_publications = site.categories['Eventi']  | where_exp: "publication", "publication.tags contains 'Persone'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/eventi' | relative_url }}" class="tema-link" title="Archivio eventi">Archivio eventi <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine eventi-->
+<!--**** inizio pillo(w)le-->
+            <div class="coral-half">
+                <span class="section-subtitle" style="color: #39001d;">pillo(w)le  </span>
+                <hr style="border: none; height: 2px; background-color: #39001d;">
+                {% assign featured_publications = site.categories['Pillowle']  | where_exp: "publication", "publication.tags contains 'Persone'"  | sort: 'date'     | reverse %}
+                {% for publication in featured_publications limit: 3 %}
+                    <a href="{{ publication.url | relative_url }}" title="{{ publication.title }}">
+                        <div id="postid" name="postname" class="post-id" >
+                            <div class="book-inner" style="align-items: stretch;">
+                                <div class="temi-news-left">
+                                    {{ publication.date | date: "%Y" }}
+                                </div>
+                                <div class="temi-news-right">
+                                {{ publication.title }}
+                                </div>
+                            </div>
+                            <hr style="border: none; height: 1px; background-color: #d1d0d0;">
+                        </div>
+                    </a>
+                {% endfor %}   
+                 <!--fine-->
+                  <DIV style="text-align: right; margin-top: 10px; padding-right: 10px;">
+                    <a href="{{ '/pillowle-inside' | relative_url }}" class="tema-link" title="Archivio pillo(w)le">Archivio pillo(w)le <i class="fa-solid fa-arrow-right"></i></a>
+                </DIV>
+            </div>
+ <!--**** fine pillo(w)le-->
+        </div>
+    </section>
+
+  {% include elenco-media.html %}
+

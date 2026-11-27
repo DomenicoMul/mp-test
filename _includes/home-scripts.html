@@ -1,0 +1,34 @@
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const navMenu = document.getElementById('navMenu');
+  const toggleIcon = mobileMenuToggle.querySelector('i');
+  mobileMenuToggle.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('active');
+    mobileMenuToggle.setAttribute('aria-expanded', isOpen);
+    toggleIcon.classList.toggle('fa-bars', !isOpen);
+    toggleIcon.classList.toggle('fa-xmark', isOpen);
+  });
+  document.querySelectorAll('.nav-menu a').forEach((link) => link.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    toggleIcon.classList.add('fa-bars');
+    toggleIcon.classList.remove('fa-xmark');
+  }));
+  const enableScroller = (containerId, previousId, nextId, itemSelector, gap, fallback) => {
+    const container = document.getElementById(containerId);
+    const previous = document.getElementById(previousId);
+    const next = document.getElementById(nextId);
+    if (!container || !previous || !next) return;
+    const amount = () => {
+      const item = container.querySelector(itemSelector);
+      return item ? item.offsetWidth + gap : fallback;
+    };
+    next.addEventListener('click', () => container.scrollBy({ left: amount(), behavior: 'smooth' }));
+    previous.addEventListener('click', () => container.scrollBy({ left: -amount(), behavior: 'smooth' }));
+  };
+  enableScroller('cardsContainer', 'prevBtn', 'nextBtn', '.card', 20, 300);
+  enableScroller('postsContainer', 'postPrevBtn', 'postNextBtn', '.post-card', 30, 330);
+  enableScroller('timelineWrapper', 'timelinePrevBtn', 'timelineNextBtn', '.timeline-item', 40, 300);
+</script>
