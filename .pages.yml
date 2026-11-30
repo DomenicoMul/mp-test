@@ -36,6 +36,13 @@ content:
     filename: "{year}-{month}-{day}-{slug}.md"
     format: yaml-frontmatter
     fields:
+     - name: categories
+       label: Categoria
+       type: string
+       default: "Eventi"
+       required: true
+       readonly: true
+     
      - name: cover
        label: Immagine di copertina
        type: image
@@ -56,12 +63,7 @@ content:
        label: Data
        type: date
        required: true
-
-     - name: categories
-       label: Categoria
-       type: string
-       default: Eventi
-     
+        
      - name: tags
        label: Temi
        type: select
