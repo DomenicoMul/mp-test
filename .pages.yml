@@ -300,7 +300,14 @@ content:
        label: Dove acquistare il libro (URL)
        type: string
 
- 
+     - name: novita
+       label: Vuoi applicare l'etichetta "Novità"?
+       type: boolean
+
+     - name: body
+       label: Contenuto
+       type: rich-text
+
 
 
 
