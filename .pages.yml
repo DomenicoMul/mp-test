@@ -1,29 +1,80 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+settings:
+  content:
+    merge: true
+
 content:
+  # ====================================
+  # EVENTI
+  # ====================================
   - name: eventi
     label: Eventi
     type: collection
     path: _posts/eventi
+    filename: "{year}-{month}-{day}-{slug}.md"
+    format: yaml-frontmatter
     fields:
-      - name: cover
-        type: image
-      - name: categories
-        type: string
-        list: true
-      - name: tags
-        type: string
-        list: true
-      - name: title
-        type: string
-      - name: sub-title
-        type: text
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: video
-        type: string
-      - name: body
-        type: rich-text
+     - name: cover
+       label: Immagine di copertina
+       type: image
+       required: true
+       
+     - name: title
+       label: Titolo
+       type: string
+       required: true
+
+     - name: sub-title
+       label: Sottotitolo
+       type: string
+
+     - name: date
+       label: Data
+       type: date
+       required: true
+
+     - name: categories
+       label: Categoria
+       type: string
+       hidden: true
+       default: Eventi
+     
+     - name: tags
+       label: Temi
+       type: select
+       required: true
+       options:
+          multiple: true
+          min: 1
+          max: 5
+          values:
+            - name: AI
+              label: AI
+            - name: PA Post-Digitale
+              label: PA Post-Digitale
+            - name: Futuro
+              label: Futuro
+            - name: Persone
+              label: Persone
+            - name: Formazione
+              label: Formazione
+
+     - name: description
+       label: Descrizione
+       type: text
+
+     - name: img-link
+       label: URL video
+       type: string
+
+     - name: body
+       label: Contenuto
+       type: rich-text  
+     
+    
   - name: media
     label: Media
     type: collection
