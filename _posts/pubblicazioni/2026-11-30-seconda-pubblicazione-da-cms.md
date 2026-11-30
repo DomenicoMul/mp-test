@@ -11,7 +11,7 @@ tags:
   - AI
 description: >-
   (Seconda Edizione. Pubblicato Precedentemente con il titolo: Come Smettere di
-  pensare troppo. Autore: Neil Wilson. 
+  pensare troppo. Autore: Neil.  
 is_libro: false
 novita: false
 ---
