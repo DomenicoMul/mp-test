@@ -251,11 +251,18 @@ content:
     fields:
      - name: categories
        label: Categoria
-       type: string
+       type: select
        default: "Pubblicazioni"
        required: true
        readonly: true
-    
+       options:
+        multiple: true
+        min: 1
+        max: 1
+        values:
+          - name: Pubblicazioni
+            label: Pubblicazioni
+
      - name: cover
        label: Immagine di copertina
        type: image
