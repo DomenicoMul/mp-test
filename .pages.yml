@@ -275,6 +275,8 @@ content:
      - name: copertina
        label: Immagine di copertina del libro
        type: image
+       required: false
+       description: "Obbligatoria se si sta pubblicando un libro."
      
      - name: editore
        label: Editore
