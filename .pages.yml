@@ -293,7 +293,11 @@ content:
        type: string
 
      - name: estratto
-       label: Estratto del libro (url)
+       label: Estratto del libro (URL)
+       type: string
+
+     - name: carrello
+       label: Dove acquistare il libro (URL)
        type: string
 
  
