@@ -73,96 +73,235 @@ content:
      - name: body
        label: Contenuto
        type: rich-text  
-     
-    
+  
+  # ====================================
+  # MEDIA
+  # ====================================
+
   - name: media
     label: Media
     type: collection
     path: _posts/media
+    filename: "{year}-{month}-{day}-{slug}.md"
+    format: yaml-frontmatter
     fields:
-      - name: cover
-        type: image
-      - name: categories
-        type: string
-        list: true
-      - name: tags
-        type: string
-        list: true
-      - name: title
-        type: string
-      - name: sub-title
-        type: text
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: video
-        type: string
-      - name: body
-        type: rich-text
+     - name: cover
+       label: Immagine di copertina
+       type: image
+       required: true
+       
+     - name: title
+       label: Titolo
+       type: string
+       required: true
+
+     - name: sub-title
+       label: Sottotitolo
+       type: string
+
+     - name: date
+       label: Data
+       type: date
+       required: true
+
+     - name: categories
+       label: Categoria
+       type: string
+       hidden: true
+       default: Media
+     
+     - name: tags
+       label: Temi
+       type: select
+       required: true
+       options:
+          multiple: true
+          min: 1
+          max: 5
+          values:
+            - name: AI
+              label: AI
+            - name: PA Post-Digitale
+              label: PA Post-Digitale
+            - name: Futuro
+              label: Futuro
+            - name: Persone
+              label: Persone
+            - name: Formazione
+              label: Formazione
+
+     - name: description
+       label: Descrizione
+       type: text
+
+
+     - name: img-link
+       label: URL video
+       type: string
+
+     - name: body
+       label: Contenuto
+       type: rich-text  
+  
+
+  # ====================================
+  # PILLO(W)LE
+  # ====================================
+
   - name: pillowle
-    label: Pillowle
+    label: Pillo(w)le
     type: collection
     path: _posts/pillowle
+    filename: "{year}-{month}-{day}-{slug}.md"
+    format: yaml-frontmatter
     fields:
-      - name: cover
-        type: image
-      - name: categories
-        type: string
-        list: true
-      - name: tags
-        type: string
-        list: true
-      - name: title
-        type: string
-      - name: sub-title
-        type: text
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: body
-        type: rich-text
+     - name: cover
+       label: Immagine di copertina
+       type: image
+       required: true
+       
+     - name: title
+       label: Titolo
+       type: string
+       required: true
+
+     - name: sub-title
+       label: Sottotitolo
+       type: string
+
+     - name: date
+       label: Data
+       type: date
+       required: true
+
+     - name: categories
+       label: Categoria
+       type: string
+       hidden: true
+       default: Media
+     
+     - name: tags
+       label: Temi
+       type: select
+       required: true
+       options:
+          multiple: true
+          min: 1
+          max: 5
+          values:
+            - name: AI
+              label: AI
+            - name: PA Post-Digitale
+              label: PA Post-Digitale
+            - name: Futuro
+              label: Futuro
+            - name: Persone
+              label: Persone
+            - name: Formazione
+              label: Formazione
+
+     - name: description
+       label: Descrizione
+       type: text
+  
+ # ====================================
+  # PUBBLICAZIONI
+  # ====================================
+
   - name: pubblicazioni
     label: Pubblicazioni
     type: collection
     path: _posts/pubblicazioni
+    filename: "{year}-{month}-{day}-{slug}.md"
+    format: yaml-frontmatter
     fields:
-      - name: cover
-        type: image
-      - name: categories
-        type: string
-        list: true
-      - name: tags
-        type: string
-        list: true
-      - name: title
-        type: string
-      - name: sub-title
-        type: text
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: editor
-        type: string
-      - name: copertina
-        type: image
-      - name: pagine
-        type: string
-      - name: lingua
-        type: string
-      - name: isbn
-        type: string
-      - name: pubblicazione
-        type: string
-      - name: carrello
-        type: string
-      - name: estratto
-        type: string
-      - name: novita
-        type: boolean
-      - name: is_libro
-        type: boolean
-      - name: body
-        type: rich-text
+     - name: cover
+       label: Immagine di copertina
+       type: image
+       required: true
+       
+     - name: title
+       label: Titolo
+       type: string
+       required: true
+
+     - name: sub-title
+       label: Sottotitolo
+       type: string
+
+     - name: date
+       label: Data
+       type: date
+       required: true
+
+     - name: categories
+       label: Categoria
+       type: string
+       hidden: true
+       default: Media
+     
+     - name: tags
+       label: Temi
+       type: select
+       required: true
+       options:
+          multiple: true
+          min: 1
+          max: 5
+          values:
+            - name: AI
+              label: AI
+            - name: PA Post-Digitale
+              label: PA Post-Digitale
+            - name: Futuro
+              label: Futuro
+            - name: Persone
+              label: Persone
+            - name: Formazione
+              label: Formazione
+
+     - name: description
+       label: Descrizione
+       type: text    
+
+     - name: is_libro
+       label: Stai pubblicando un libro?
+       type: boolean
+
+     - name: copertina
+       label: Immagine di copertina del libro
+       type: image
+     
+     - name: editore
+       label: Editore
+       type: string
+
+     - name: pagine
+       label: Numero di pagine
+       type: number
+
+     - name: lingua
+       label: Lingua
+       type: string
+
+     - name: isbn
+       label: ISBN
+       type: string
+
+     - name: pubblicazione
+       label: Data di pubblicazione
+       type: string
+
+     - name: estratto
+       label: Estratto del libro (url)
+       type: string
+
+ 
+
+
+
+   
+    
+
+
+ 
