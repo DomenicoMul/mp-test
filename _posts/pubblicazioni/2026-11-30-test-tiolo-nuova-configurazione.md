@@ -13,7 +13,7 @@ novita: true
 copertina: pubblicazioni/TEST.png
 editore: daniel editore
 pagine: 136
-lingua: cirillico
+lingua: "cirillico "
 isbn: 34544424 AFKJHSH
 pubblicazione: 25 dicembre 2026
 estratto: https://www.amazon.it/Come-smettere-pensare-troppo-ruminazione/dp/B09RV25HD8/ref=asc_df_B09RV25HD8?mcid=edbf45aa1c773b41986c0e8edd848493&tag=googshopit-21&linkCode=df0&hvadid=700874717023&hvpos=&hvnetw=g&hvrand=5610058424763989158&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9198735&hvtargid=pla-1688582314927&hvcampaign=21335029133&psc=1&hvocijid=5610058424763989158-B09RV25HD8-&hvexpln=0&asin=B09RTFKB7Z&revisionId=a534dfd6&format=3&depth=1
