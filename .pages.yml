@@ -348,7 +348,7 @@ content:
        required: false
        options:
          media: pubblicazioni
-       description: "Obbligatoria se si sta pubblicando un libro."
+       description: "Obbligatoria se si sta pubblicando un libro. Dimensione consigliata w484 x h739 pixel Formato PNG"
      
      - name: editore
        label: Editore
