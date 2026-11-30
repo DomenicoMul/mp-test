@@ -1,6 +1,25 @@
+
 media:
-  input: assets/images
-  output: /assets/images
+  - name: pubblicazioni
+    label: Immagini Pubblicazioni
+    input: assets/images/pubblicazioni
+    output: /assets/images/pubblicazioni
+
+  - name: eventi
+    label: Immagini Eventi
+    input: assets/images/eventi
+    output: /assets/images/eventi
+
+  - name: media
+    label: Immagini Media
+    input: assets/images/media
+    output: /assets/images/media
+
+  - name: pillowle
+    label: Immagini Pillo(w)le
+    input: assets/images/pillowle
+    output: /assets/images/pillowle
+
 
 settings:
   content:
@@ -20,7 +39,9 @@ content:
      - name: cover
        label: Immagine di copertina
        type: image
-       required: true
+       options:
+         media: eventi
+       description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita, il sistema mostra un'immagine di default."
        
      - name: title
        label: Titolo
@@ -73,6 +94,8 @@ content:
      - name: body
        label: Contenuto
        type: rich-text  
+       options:
+        media: eventi
   
   # ====================================
   # MEDIA
@@ -88,7 +111,9 @@ content:
      - name: cover
        label: Immagine di copertina
        type: image
-       required: true
+       options:
+         media: media
+       description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita, il sistema mostra un'immagine di default."
        
      - name: title
        label: Titolo
@@ -142,6 +167,8 @@ content:
      - name: body
        label: Contenuto
        type: rich-text  
+       options:
+        media: media
   
 
   # ====================================
@@ -158,7 +185,9 @@ content:
      - name: cover
        label: Immagine di copertina
        type: image
-       required: true
+       options:
+         media: pillowle
+       description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita, il sistema mostra un'immagine di default."
        
      - name: title
        label: Titolo
@@ -203,6 +232,12 @@ content:
      - name: description
        label: Descrizione
        type: text
+
+     - name: body
+       label: Contenuto
+       type: rich-text
+       options:
+        media: pillowle
   
  # ====================================
   # PUBBLICAZIONI
@@ -218,6 +253,8 @@ content:
      - name: cover
        label: Immagine di copertina
        type: image
+       options:
+         media: pubblicazioni
        description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita, il sistema mostra un'immagine di default."
        
      - name: title
@@ -276,6 +313,8 @@ content:
        label: Immagine di copertina del libro
        type: image
        required: false
+       options:
+         media: pubblicazioni
        description: "Obbligatoria se si sta pubblicando un libro."
      
      - name: editore
@@ -310,6 +349,8 @@ content:
      - name: body
        label: Contenuto
        type: rich-text
+       options:
+        media: pubblicazioni
 
 
 
