@@ -38,10 +38,17 @@ content:
     fields:
      - name: categories
        label: Categoria
-       type: string
+       type: select
        default: "Eventi"
        required: true
        readonly: true
+       options:
+        multiple: true
+        min: 1
+        max: 1
+        values:
+          - name: Eventi
+            label: Eventi
      
      - name: cover
        label: Immagine di copertina
@@ -109,6 +116,20 @@ content:
     filename: "{year}-{month}-{day}-{slug}.md"
     format: yaml-frontmatter
     fields:
+     - name: categories
+       label: Categoria
+       type: select
+       default: "Media"
+       required: true
+       readonly: true
+       options:
+        multiple: true
+        min: 1
+        max: 1
+        values:
+          - name: Media
+            label: Media
+            
      - name: cover
        label: Immagine di copertina
        type: image
@@ -130,11 +151,6 @@ content:
        type: date
        required: true
 
-     - name: categories
-       label: Categoria
-       type: string
-       default: Media
-     
      - name: tags
        label: Temi
        type: select
@@ -182,6 +198,20 @@ content:
     filename: "{year}-{month}-{day}-{slug}.md"
     format: yaml-frontmatter
     fields:
+     - name: categories
+       label: Categoria
+       type: select
+       default: "Pillowle"
+       required: true
+       readonly: true
+       options:
+        multiple: true
+        min: 1
+        max: 1
+        values:
+          - name: Pillowle
+            label: Pillowle
+    
      - name: cover
        label: Immagine di copertina
        type: image
@@ -203,11 +233,7 @@ content:
        type: date
        required: true
 
-     - name: categories
-       label: Categoria
-       type: string
-       default: Media
-     
+        
      - name: tags
        label: Temi
        type: select
