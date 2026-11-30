@@ -267,7 +267,11 @@ content:
      - name: is_libro
        label: Stai pubblicando un libro?
        type: boolean
-
+       
+     - name: novita
+       label: Vuoi applicare l'etichetta "Novità"?
+       type: boolean
+     
      - name: copertina
        label: Immagine di copertina del libro
        type: image
@@ -300,10 +304,7 @@ content:
        label: Dove acquistare il libro (URL)
        type: string
 
-     - name: novita
-       label: Vuoi applicare l'etichetta "Novità"?
-       type: boolean
-
+    
      - name: body
        label: Contenuto
        type: rich-text
