@@ -275,7 +275,7 @@ content:
        label: Categoria
        type: string
        hidden: true
-       default: Media
+       default: Pubblicazioni
      
      - name: tags
        label: Temi
