@@ -218,7 +218,7 @@ content:
      - name: cover
        label: Immagine di copertina
        type: image
-       description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita il sistema prende un immagine di default"
+       description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita, il sistema mostra un'immagine di default."
        
      - name: title
        label: Titolo
