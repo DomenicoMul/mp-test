@@ -249,6 +249,13 @@ content:
     filename: "{year}-{month}-{day}-{slug}.md"
     format: yaml-frontmatter
     fields:
+     - name: categories
+       label: Categoria
+       type: string
+       default: "Pubblicazioni"
+       required: true
+       readonly: true
+    
      - name: cover
        label: Immagine di copertina
        type: image
@@ -270,11 +277,6 @@ content:
        type: date
        required: true
 
-     - name: categories
-       label: Categoria
-       type: string
-       default: Pubblicazioni
-     
      - name: tags
        label: Temi
        type: select
