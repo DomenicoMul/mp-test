@@ -60,59 +60,96 @@ filtro_elenco_per_tema: Pubblicazioni
 
     
     <!-- Sezione: Ultimi Contenuti -->
-    <section class="latest-posts-section" style="background-color: #f5eaea;">
-        <div class="latest-container">
-            <div class="section-header">
-                <span class="section-subtitle">CRONOLOGIA PUBBLICAZIONI</span>
-                <h2 class="section-title">Ultimi contenuti</h2>
-                <div class="tratto"></div>
-            </div>
+    
+<!-- Sezione: Ultimi Contenuti -->
+<section class="latest-posts-section" style="background-color: #f5eaea;">
+    <div class="latest-container">
 
-            <div class="posts-carousel-wrapper">
-                <button class="post-carousel-btn post-prev-btn" id="postPrevBtn" aria-label="Post precedente">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <div class="posts-grid" id="postsContainer">
-                    {% assign featured_publications = site.categories['Pubblicazioni'] | where_exp: "post", "post.is_libro != true" | sort: 'date' | reverse | slice: 0, 5 %}
-                    {% for publication in featured_publications %}
-                        {% assign primo_tag = publication.tags | first  %}
-                        {% assign primo_tag_css = primo_tag | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
-                        {% assign nome_categoria = 'Eventi' %}
-                        <div class="post-card">
-                            <div class="post-image">
-                                {% if publication.cover != "" %}
-                                    <img style="width: 100%;" src=" {{ '/assets/images/' | append: publication.cover | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image" >
-                                {% else %}
-                                    <img style="width: 100%;" src=" {{ '/assets/images/default_img_post.jpeg' | append: relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" itemprop="image">
-                                {% endif %}
+        <div class="section-header">
+            <span class="section-subtitle">CRONOLOGIA PUBBLICAZIONI</span>
+            <h2 class="section-title">Ultimi contenuti</h2>
+            <div class="tratto"></div>
+        </div>
 
-                            </div>    
-                           
+        <div class="posts-carousel-wrapper">
 
-                            <div class="post-body">
-                                <span class="post-category-tema-{{ primo_tag_css }}">
-                                    <a href="{{ '/tema-' | append: primo_tag_css | append: '/' | relative_url }}">{{ primo_tag }}</a>
-                                </span>
-                                <h3>{{ publication.title }}</h3>
-                                <p>{{ publication.excerpt | strip_html | truncate: 100 }}</p>
+            <button class="post-carousel-btn post-prev-btn"
+                    id="postPrevBtn"
+                    aria-label="Post precedente">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
-                                <div style="display: flex; gap: 10px; margin-top: 15px;">
-                                   
-                                    <a href="{{ publication.url | relative_url }}" class="post-link" style="padding-left: 10px; padding-right: 10px; border: 1px solid #39001d; border-radius: 5px;">
-                                        Scopri di più <i class="fa-solid fa-arrow-right"></i>
-                                    </a>
-                                </div>
-                            </div>
+            <div class="posts-grid" id="postsContainer">
+
+                {% assign featured_publications = site.categories['Pubblicazioni']
+                    | where_exp: "post", "post.is_libro != true"
+                    | sort: 'date'
+                    | reverse %}
+
+                {% for publication in featured_publications limit: 5 %}
+
+                    {% assign primo_tag = publication.tags | first %}
+                    {% assign primo_tag_css = primo_tag | downcase | replace: 'pa post-digitale', 'pa-post-digitale' %}
+
+                    {% assign cover = publication.cover | default: 'default_img_post.jpeg' %}
+
+                    <div class="post-card">
+
+                        <div class="post-image">
+
+                            <img style="width: 100%;"
+                                 src="{{ cover | prepend: '/assets/images/' | relative_url }}"
+                                 alt="{{ publication.image_alt | default: publication.title | escape }}"
+                                 itemprop="image"
+                                 loading="lazy">
+
                         </div>
-                    {% endfor %}
-                </div>
-                <button class="post-carousel-btn post-next-btn" id="postNextBtn" aria-label="Post successivo">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
+
+                        <div class="post-body">
+
+                            {% if primo_tag %}
+                            <span class="post-category-tema-{{ primo_tag_css }}">
+                                <a href="{{ '/tema-' | append: primo_tag_css | append: '/' | relative_url }}">
+                                    {{ primo_tag }}
+                                </a>
+                            </span>
+                            {% endif %}
+
+                            <h3>{{ publication.title }}</h3>
+
+                            <p>
+                                {{ publication.excerpt | strip_html | truncate: 100 }}
+                            </p>
+
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+
+                                <a href="{{ publication.url | relative_url }}"
+                                   class="post-link"
+                                   style="padding-left: 10px; padding-right: 10px; border: 1px solid #39001d; border-radius: 5px;">
+                                    Scopri di più
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
             </div>
 
+            <button class="post-carousel-btn post-next-btn"
+                    id="postNextBtn"
+                    aria-label="Post successivo">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
 
         </div>
-    </section>
+
+    </div>
+</section>
+
     
     {% include elenco-per-tema.html %}
