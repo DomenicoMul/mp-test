@@ -42,8 +42,7 @@ filtro_elenco_per_tema: Pubblicazioni
                     {% if publication.copertina != nil and publication.copertina != "" %}                           
                         <img src="{{ '/assets/images/' | append: publication.copertina | relative_url }}" alt="{{ publication.title | escape }}">
                    {% else %}
-                         <img src="/assets/images/pubblicazioni/copertina_generica.png" alt="{{ publication.title | escape }}">
-                    {% endif %}   
+                       <img src="/assets/images/pubblicazioni/copertina_generica.png" alt="Copertina" >   
                     </div>
                     <div class="book-content">
                         <div class="pubblicazioni-book-tag">{{ publication.editore }}</div>
