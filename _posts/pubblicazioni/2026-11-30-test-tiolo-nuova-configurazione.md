@@ -3,7 +3,7 @@ cover: pubblicazioni/Senza-titolo-1.jpg
 title: TEST TIOLO NUOVA CONFIGURAZIONE
 sub-title: Test sottotitolo per nuova configurazione
 date: 2026-11-30
-categories: Media
+categories: Pubblicazioni
 tags:
   - Futuro
   - Formazione
