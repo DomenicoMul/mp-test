@@ -60,7 +60,6 @@ content:
      - name: categories
        label: Categoria
        type: string
-       hidden: true
        default: Eventi
      
      - name: tags
@@ -132,7 +131,6 @@ content:
      - name: categories
        label: Categoria
        type: string
-       hidden: true
        default: Media
      
      - name: tags
@@ -206,7 +204,6 @@ content:
      - name: categories
        label: Categoria
        type: string
-       hidden: true
        default: Media
      
      - name: tags
@@ -274,7 +271,6 @@ content:
      - name: categories
        label: Categoria
        type: string
-       hidden: true
        default: Pubblicazioni
      
      - name: tags
