@@ -294,7 +294,7 @@ content:
        type: image
        options:
          media: pubblicazioni
-       description: "Dimensioni consigliate 1024x572 pixel  72dpi - Se non inserita, il sistema mostra un'immagine di default."
+       description: "Dimensioni consigliate w1024 x h572 pixel - Se non inserita, il sistema mostra un'immagine di default."
        
      - name: title
        label: Titolo
@@ -348,7 +348,7 @@ content:
        required: false
        options:
          media: pubblicazioni
-       description: "Obbligatoria se si sta pubblicando un libro. Dimensione consigliata w484 x h739 pixel Formato PNG"
+       description: "Obbligatoria se si sta pubblicando un libro. Dimensione consigliata w484 x h739 pixel; Formato PNG"
      
      - name: editore
        label: Editore
