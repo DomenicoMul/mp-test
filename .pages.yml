@@ -3,22 +3,22 @@ media:
   - name: pubblicazioni
     label: Immagini Pubblicazioni
     input: assets/images/pubblicazioni
-    output: /assets/images/pubblicazioni
+    output: pubblicazioni
 
   - name: eventi
     label: Immagini Eventi
     input: assets/images/eventi
-    output: /assets/images/eventi
+    output: eventi
 
   - name: media
     label: Immagini Media
     input: assets/images/media
-    output: /assets/images/media
+    output: media
 
   - name: pillowle
     label: Immagini Pillo(w)le
     input: assets/images/pillowle
-    output: /assets/images/pillowle
+    output: pillowle
 
 
 settings:
